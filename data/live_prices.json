@@ -101,6 +101,36 @@
       "medianCny": 678.4,
       "availableCount": 62,
       "url": "https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a"
+    },
+    {
+      "key": "grok_plus",
+      "label": "Grok Plus",
+      "specName": "Grok Plus 代充",
+      "category": "Grok",
+      "minCny": 51.0,
+      "medianCny": 60.99,
+      "availableCount": 24,
+      "url": "https://aibuy.top/share/price/87c334840a4c455813d7a11e"
+    },
+    {
+      "key": "copilot_pro",
+      "label": "Copilot Pro",
+      "specName": "Copilot Pro 成品号",
+      "category": "GitHub Copilot",
+      "minCny": 75.0,
+      "medianCny": 75.0,
+      "availableCount": 1,
+      "url": "https://aibuy.top/share/price/0ee8e53b08c539fb7290be77"
+    },
+    {
+      "key": "kiro_pro",
+      "label": "Kiro Pro",
+      "specName": "Kiro Pro 成品号",
+      "category": "Kiro",
+      "minCny": 148.46,
+      "medianCny": 148.46,
+      "availableCount": 8,
+      "url": "https://aibuy.top/share/price/1bcc09a90a559e4bc7580799"
     }
   ]
 }

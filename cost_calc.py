@@ -3,12 +3,26 @@
 import argparse
 import json
 
-# Official API prices in USD per 1M tokens (input, output, cached_input)
+# Verified 2026-2027 official API prices in USD per 1M tokens (input, output, cached_input)
 MODELS = {
-    "claude-sonnet-4.6": {"name": "Claude Sonnet 4.6", "in": 3.0, "out": 15.0, "cache": 0.3},
-    "claude-opus-4.6": {"name": "Claude Opus 4.6", "in": 15.0, "out": 75.0, "cache": 1.5},
-    "gpt-5.2-codex": {"name": "GPT-5.2 / Codex", "in": 1.75, "out": 14.0, "cache": 0.175},
-    "gemini-2.5-pro": {"name": "Gemini 2.5 Pro", "in": 1.25, "out": 10.0, "cache": 0.125},
+    "claude-opus-4.6":   {"name": "Claude Opus 4.6",   "provider": "Anthropic", "ctx": "1M",   "in": 5.00, "out": 25.00, "cache": 0.50},
+    "claude-sonnet-4.6": {"name": "Claude Sonnet 4.6", "provider": "Anthropic", "ctx": "1M",   "in": 3.00, "out": 15.00, "cache": 0.30},
+    "claude-haiku-4.5":  {"name": "Claude Haiku 4.5",  "provider": "Anthropic", "ctx": "200K", "in": 1.00, "out": 5.00,  "cache": 0.10},
+    "gpt-5.4":           {"name": "GPT-5.4",           "provider": "OpenAI",    "ctx": "1M",   "in": 2.50, "out": 15.00, "cache": 0.25},
+    "gpt-5.4-mini":      {"name": "GPT-5.4 mini",      "provider": "OpenAI",    "ctx": "400K", "in": 0.75, "out": 4.50,  "cache": 0.075},
+    "gpt-5.3-codex":     {"name": "GPT-5.3 Codex",     "provider": "OpenAI",    "ctx": "400K", "in": 1.75, "out": 14.00, "cache": 0.175},
+    "gpt-5.2-codex":     {"name": "GPT-5.2",           "provider": "OpenAI",    "ctx": "400K", "in": 1.75, "out": 14.00, "cache": 0.175},
+    "o4-mini":           {"name": "o4-mini",           "provider": "OpenAI",    "ctx": "200K", "in": 1.10, "out": 4.40,  "cache": 0.275},
+    "gemini-3.1-pro":    {"name": "Gemini 3.1 Pro",    "provider": "Google",    "ctx": "1M",   "in": 2.00, "out": 12.00, "cache": 0.20},
+    "gemini-3-flash":    {"name": "Gemini 3 Flash",    "provider": "Google",    "ctx": "1M",   "in": 0.50, "out": 3.00,  "cache": 0.05},
+    "gemini-2.5-pro":    {"name": "Gemini 2.5 Pro",    "provider": "Google",    "ctx": "1M",   "in": 1.25, "out": 10.00, "cache": 0.125},
+    "deepseek-v3.2":     {"name": "DeepSeek V3.2",     "provider": "DeepSeek",  "ctx": "128K", "in": 0.27, "out": 0.42,  "cache": 0.07},
+    "grok-4":            {"name": "Grok 4",            "provider": "xAI",       "ctx": "256K", "in": 3.00, "out": 15.00, "cache": 0.75},
+    "grok-code-fast":    {"name": "Grok Code Fast",    "provider": "xAI",       "ctx": "256K", "in": 0.20, "out": 1.50,  "cache": 0.02},
+    "qwen3-coder":       {"name": "Qwen3 Coder",       "provider": "国产",      "ctx": "256K", "in": 0.30, "out": 1.20,  "cache": 0.06},
+    "kimi-k2.5":         {"name": "Kimi K2.5",         "provider": "国产",      "ctx": "256K", "in": 0.60, "out": 3.00,  "cache": 0.10},
+    "glm-4.7":           {"name": "GLM-4.7",           "provider": "国产",      "ctx": "200K", "in": 0.60, "out": 2.20,  "cache": 0.11},
+    "minimax-m2":        {"name": "MiniMax M2",        "provider": "国产",      "ctx": "200K", "in": 0.30, "out": 1.20,  "cache": 0.06},
 }
 
 

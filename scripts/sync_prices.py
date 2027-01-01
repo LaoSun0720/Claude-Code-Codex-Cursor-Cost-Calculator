@@ -22,6 +22,9 @@ TARGETS = [
     ("cursor_pro", "Cursor Pro", ["Cursor Pro 代充", "Cursor Pro 成品号", "Cursor Pro"]),
     ("gemini_pro", "Gemini Pro 代充", ["Gemini Pro 代充", "Gemini Pro 拼车"]),
     ("gemini_ultra_5x", "Gemini Ultra 5x", ["Gemini Ultra 5x 代充", "Gemini Ultra 5x 拼车"]),
+    ("grok_plus", "Grok Plus", ["Grok Plus 代充", "Grok Plus 成品号", "Grok Plus"]),
+    ("copilot_pro", "Copilot Pro", ["Copilot Pro 成品号", "Copilot Pro 代充", "Copilot Pro"]),
+    ("kiro_pro", "Kiro Pro", ["Kiro Pro 成品号", "Kiro Pro 代充", "Kiro Pro"]),
 ]
 
 

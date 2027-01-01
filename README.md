@@ -24,6 +24,9 @@
 | Cursor Pro | Cursor Pro 成品号 | **¥80.00** | ¥80.00 | 1 | [比价 ↗](https://aibuy.top/share/price/fd09908b75833d1409be811f) |
 | Gemini Pro 代充 | Gemini Pro 代充 | **¥48.00** | ¥130.00 | 71 | [比价 ↗](https://aibuy.top/share/price/fc897b98ac9928181f91bb03) |
 | Gemini Ultra 5x | Gemini Ultra 5x 代充 | **¥475.00** | ¥678.40 | 62 | [比价 ↗](https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a) |
+| Grok Plus | Grok Plus 代充 | **¥51.00** | ¥60.99 | 24 | [比价 ↗](https://aibuy.top/share/price/87c334840a4c455813d7a11e) |
+| Copilot Pro | Copilot Pro 成品号 | **¥75.00** | ¥75.00 | 1 | [比价 ↗](https://aibuy.top/share/price/0ee8e53b08c539fb7290be77) |
+| Kiro Pro | Kiro Pro 成品号 | **¥148.46** | ¥148.46 | 8 | [比价 ↗](https://aibuy.top/share/price/1bcc09a90a559e4bc7580799) |
 <!-- LIVE_PRICES_END -->
 
 ## CLI 用法

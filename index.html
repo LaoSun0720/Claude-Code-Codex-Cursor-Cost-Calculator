@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#e8eef6" />
   <title>CostLab · AI 编程成本与倍率反推 — from AIBuy</title>
-  <meta name="description" content="CostLab（from AIBuy）：对比 Claude Sonnet/Opus 4.6、GPT-5.2/Codex、Gemini 2.5 Pro、DeepSeek 官方 API、中转折算与订阅实时底价，内置单次请求中转倍率反推。" />
+  <meta name="description" content="CostLab（from AIBuy）：覆盖 Claude Opus/Sonnet 4.6、GPT-5.4、GPT-5.3 Codex、Gemini 3.1 Pro、DeepSeek V3.2、Grok 4、Qwen3 Coder、Kimi K2.5、GLM-4.7 等 18 款最新模型官方 API、中转折算与每日同步订阅底价。" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <script>
     (function () {
@@ -21,27 +21,26 @@
       } catch (_e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/aibuy-liquid-glass.css?v=20270102r129" />
-  <link rel="stylesheet" href="./assets/aibuy-eco.css?v=20270102r129" />
+  <link rel="stylesheet" href="./assets/aibuy-liquid-glass.css?v=20270102r130" />
+  <link rel="stylesheet" href="./assets/aibuy-eco.css?v=20270102r130" />
   <style>
-    /* CostLab borderless open-canvas layout (zero boxes around KPIs/verdicts/rows, zero horizontal bars) */
     .rate-grid,
     .fx-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
     }
 
     .slider-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .slider-item {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .slider-head {
@@ -55,21 +54,27 @@
     }
 
     .slider-num {
-      width: 78px;
-      height: 27px;
+      width: 76px;
+      height: 26px;
       padding: 0 8px;
       border-radius: 10px;
       text-align: right;
       font-variant-numeric: tabular-nums;
-      font-size: 12.2px;
+      font-size: 12px;
     }
 
-    /* Open-canvas borderless 3-column KPI row (matches aibuy.top ab-pd-kpi-grid) */
+    .chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px 18px;
-      padding: 4px 2px 2px;
+      padding: 2px 2px 0;
       flex: 0 0 auto;
     }
 
@@ -90,53 +95,57 @@
     }
 
     .kpi-val {
-      font-size: clamp(22px, 2.4vw, 28px);
+      font-size: clamp(22px, 2.3vw, 27px);
       font-weight: 780;
       letter-spacing: -0.025em;
       color: var(--ui-text);
       font-variant-numeric: tabular-nums;
-      line-height: 1.15;
+      line-height: 1.16;
+      white-space: nowrap;
     }
 
-    .kpi-val.is-best {
-      color: var(--ui-emerald);
-    }
+    .kpi-val.is-best { color: var(--ui-emerald); }
 
     .kpi-sub {
-      font-size: 11.6px;
+      font-size: 11.5px;
       color: var(--ui-muted);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* Borderless inline verdict (pill + sentence, ZERO outer frame) */
     .verdict-row {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 2px 2px 4px;
-      font-size: 12.6px;
+      padding: 0 2px;
+      font-size: 12.4px;
       color: var(--ui-text-body);
       flex: 0 0 auto;
     }
 
-    /* Sorted Comparison Bars */
     .bars-wrap {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 4px 2px 8px;
+      gap: 7px;
+      padding: 2px 2px 4px;
       flex: 0 0 auto;
     }
 
     .bar-row {
       display: grid;
-      grid-template-columns: minmax(136px, 190px) minmax(0, 1fr) 86px;
+      grid-template-columns: minmax(140px, 198px) minmax(0, 1fr) 82px;
       align-items: center;
       gap: 10px;
-      font-size: 12.4px;
+      font-size: 12.2px;
+    }
+
+    .bar-name-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
 
     .bar-name {
@@ -153,7 +162,7 @@
     }
 
     .bar-track {
-      height: 8px;
+      height: 7px;
       border-radius: 999px;
       background: var(--ui-track-bg);
       overflow: hidden;
@@ -163,7 +172,7 @@
       height: 100%;
       border-radius: 999px;
       background: var(--ui-primary-grad);
-      transition: width 260ms var(--aibuy-spring);
+      transition: width 280ms var(--aibuy-spring);
     }
 
     .bar-row.is-best .bar-fill { background: linear-gradient(90deg, #10b981, #059669); }
@@ -178,16 +187,15 @@
       white-space: nowrap;
     }
 
-    /* Quiet borderless section caption (NO border-top!) */
     .sec-caption {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 11.8px;
+      font-size: 11.6px;
       font-weight: 650;
       color: var(--ui-faint);
-      padding: 6px 2px 0;
+      padding: 4px 2px 0;
       flex: 0 0 auto;
     }
 
@@ -197,7 +205,13 @@
       overflow: auto;
     }
 
-    /* Relay Multiplier Reverse-Calculator (open-canvas borderless) */
+    .tbl-item-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Reverse Multiplier Mode */
     .rev-hero {
       display: flex;
       align-items: center;
@@ -220,12 +234,10 @@
       color: var(--ui-text);
       font-variant-numeric: tabular-nums;
     }
-
     .rev-mult-big.is-ok { color: var(--ui-emerald); }
     .rev-mult-big.is-warn { color: var(--ui-warn-ink); }
     .rev-mult-big.is-bad { color: var(--ui-danger-ink); }
 
-    /* Borderless breakdown rows (ZERO horizontal divider lines!) */
     .rev-breakdown {
       display: flex;
       flex-direction: column;
@@ -238,20 +250,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 9px 12px;
+      padding: 8.5px 12px;
       border-radius: 10px;
       font-size: 13px;
       transition: background-color 120ms ease;
     }
-
-    .rev-row:hover {
-      background: var(--ui-well);
-    }
-
-    .rev-row span {
-      color: var(--ui-muted);
-    }
-
+    .rev-row:hover { background: var(--ui-well); }
+    .rev-row span { color: var(--ui-muted); }
     .rev-row b {
       color: var(--ui-text);
       font-variant-numeric: tabular-nums;
@@ -273,65 +278,48 @@
       font-size: 12.4px;
       padding: 0 2px;
     }
-
-    .inline-links a {
-      font-weight: 600;
-    }
+    .inline-links a { font-weight: 600; }
 
     @media (max-width: 900px) {
-      .live-table-scroll {
-        overflow: visible;
-      }
+      .live-table-scroll { overflow: visible; }
     }
 
     @media (max-width: 720px) {
-      .kpi-strip {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px 14px;
-      }
-      .rate-grid,
-      .fx-grid,
-      .rev-grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .bar-row {
-        grid-template-columns: 112px minmax(0, 1fr) 72px;
-        font-size: 12px;
-      }
+      .kpi-strip { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+      .rate-grid, .fx-grid, .rev-grid-2 { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 120px minmax(0, 1fr) 72px; font-size: 12px; }
     }
   </style>
 </head>
 <body>
-  <!-- Full-Width Fixed Floating-Capsule Topbar (Standalone CostLab · from AIBuy) -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="https://aibuy.top" target="_blank" rel="noopener" aria-label="CostLab from AIBuy">
-        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 12h4l3-7 4 14 3-7h4"/>
+  <!-- Direct-Child Fixed Floating Topbar (authentic coupled elastic drag) -->
+  <header class="topbar directory-topbar">
+    <a class="brand" href="https://aibuy.top" target="_blank" rel="noopener" aria-label="CostLab from AIBuy">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 12h4l3-7 4 14 3-7h4"/>
+      </svg>
+      <span class="brand-name">CostLab</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-from">from AIBuy</span>
+    </a>
+
+    <nav class="mcp-nav-pill main-nav" id="costModeNav" data-liquid-glass="segmented" data-lg-key="cost-main-nav" role="tablist" aria-label="计算模式">
+      <button type="button" role="tab" class="is-active active" aria-selected="true" data-mode="calc">订阅 vs API</button>
+      <button type="button" role="tab" aria-selected="false" data-mode="relay">倍率反推</button>
+    </nav>
+
+    <div class="top-actions">
+      <a class="top-actions-link" href="https://aibuy.top/deals" target="_blank" rel="noopener">
+        <span>AIBuy</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
         </svg>
-        <span class="brand-name">CostLab</span>
-        <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-from">from AIBuy</span>
       </a>
-
-      <nav class="mcp-nav-pill" id="costModeNav" data-liquid-glass="segmented" data-lg-key="cost-main-nav" role="tablist" aria-label="计算模式">
-        <button type="button" role="tab" class="is-active active" aria-selected="true" data-mode="calc">订阅 vs API</button>
-        <button type="button" role="tab" aria-selected="false" data-mode="relay">倍率反推</button>
-      </nav>
-
-      <div class="top-actions">
-        <a class="top-actions-link" href="https://aibuy.top/deals" target="_blank" rel="noopener">
-          <span>AIBuy</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-          </svg>
-        </a>
-        <span class="top-actions-sep" aria-hidden="true"></span>
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换到暗色模式">
-          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-        </button>
-      </div>
+      <span class="top-actions-sep" aria-hidden="true"></span>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换到暗色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
     </div>
   </header>
 
@@ -344,10 +332,11 @@
             <div class="wb-pane-head">
               <div class="wb-pane-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-                <span>用量与费率参数</span>
+                <span>用量与模型参数</span>
               </div>
+              <span class="eco-badge is-info">18 款最新模型</span>
             </div>
-            <div class="wb-pane-body wb-scroll" style="gap:12px;">
+            <div class="wb-pane-body wb-scroll" style="gap:11px;">
               <div class="eco-field">
                 <span class="eco-label">场景预设</span>
                 <div class="mcp-lg-seg is-compact is-wrap" id="segPresets" data-liquid-glass="segmented" data-lg-key="cost-presets" role="tablist">
@@ -359,8 +348,8 @@
               </div>
 
               <div class="eco-field">
-                <label class="eco-label" for="calcModel">模型与官方基准单价（USD / 1M Tokens，可微调）</label>
-                <select id="calcModel" class="eco-select"></select>
+                <span class="eco-label">模型（官方 USD / 1M Tokens，支持搜索与厂商筛选）</span>
+                <div class="ab-mp-wrap" id="calcModelPicker"></div>
               </div>
 
               <div class="rate-grid">
@@ -412,18 +401,28 @@
                 </div>
               </div>
 
-              <div class="fx-grid">
-                <div class="eco-field">
-                  <label class="eco-label" for="relayMult">中转倍率 (×)</label>
-                  <input id="relayMult" type="number" class="eco-input mono" step="0.05" min="0.05" max="5" value="0.30" />
+              <div class="eco-field">
+                <div class="eco-label">
+                  <span>中转与汇率</span>
+                  <div class="chip-row" id="multQuickChips">
+                    <button type="button" class="token-chip" data-mult="1.0">官价 1.0×</button>
+                    <button type="button" class="token-chip is-active" data-mult="0.3">常见 0.3×</button>
+                    <button type="button" class="token-chip" data-mult="0.15">低价 0.15×</button>
+                  </div>
                 </div>
-                <div class="eco-field">
-                  <label class="eco-label" for="relayFx">中转汇率</label>
-                  <input id="relayFx" type="number" class="eco-input mono" step="0.1" min="0.1" max="20" value="7.2" />
-                </div>
-                <div class="eco-field">
-                  <label class="eco-label" for="officialFx">官方汇率</label>
-                  <input id="officialFx" type="number" class="eco-input mono" step="0.05" min="1" max="15" value="7.2" />
+                <div class="fx-grid">
+                  <div class="eco-field">
+                    <label class="eco-label" for="relayMult" style="font-size:11px;">中转倍率 (×)</label>
+                    <input id="relayMult" type="number" class="eco-input mono" step="0.05" min="0.05" max="5" value="0.30" />
+                  </div>
+                  <div class="eco-field">
+                    <label class="eco-label" for="relayFx" style="font-size:11px;">中转汇率</label>
+                    <input id="relayFx" type="number" class="eco-input mono" step="0.1" min="0.1" max="20" value="7.2" />
+                  </div>
+                  <div class="eco-field">
+                    <label class="eco-label" for="officialFx" style="font-size:11px;">官方汇率</label>
+                    <input id="officialFx" type="number" class="eco-input mono" step="0.05" min="1" max="15" value="7.2" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -453,6 +452,18 @@
                   <span class="kpi-lbl">最省方案 & 每月可省</span>
                   <span class="kpi-val is-best" id="kpiBestSave">¥0</span>
                   <span class="kpi-sub" id="kpiBestName">—</span>
+                </div>
+              </div>
+
+              <!-- Main-site gradient spectrum bar -->
+              <div class="ab-pd-range-full">
+                <div class="ab-pd-range-labels">
+                  <span>最低底价<strong id="specLowTxt">¥0</strong></span>
+                  <span>中转定位<strong id="specMidTxt">¥0</strong></span>
+                  <span>官方 API<strong id="specHighTxt">¥0</strong></span>
+                </div>
+                <div class="ab-pd-range-track">
+                  <div class="ab-pd-range-dot is-ok" id="calcSpectrumDot" style="left:25%;"></div>
                 </div>
               </div>
 
@@ -497,12 +508,16 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
                 <span>单次请求扣费数据</span>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="revSampleBtn">填入 1.7× 虚标样例</button>
+              <div class="chip-row" id="revSamples">
+                <button type="button" class="token-chip" data-sample="honest">1.0× 诚实</button>
+                <button type="button" class="token-chip is-active" data-sample="inflated" id="revSampleBtn">1.72× 虚标</button>
+                <button type="button" class="token-chip" data-sample="fxtrick">2.4× 汇率暗箱</button>
+              </div>
             </div>
             <div class="wb-pane-body wb-scroll">
               <div class="eco-field">
-                <label class="eco-label" for="revModel">计费模型</label>
-                <select id="revModel" class="eco-select"></select>
+                <span class="eco-label">计费模型</span>
+                <div class="ab-mp-wrap" id="revModelPicker"></div>
               </div>
 
               <div class="rev-grid-2">
@@ -533,7 +548,7 @@
                       <button type="button" aria-selected="false" data-cur="CNY">CNY</button>
                     </div>
                   </div>
-                  <input id="revCharge" type="number" class="eco-input mono" min="0" step="0.0001" value="0.0855" />
+                  <input id="revCharge" type="number" class="eco-input mono" min="0" step="0.0001" value="0.1471" />
                 </div>
                 <div class="eco-field">
                   <label class="eco-label" for="revFx">结算汇率（CNY / USD）</label>
@@ -542,7 +557,7 @@
               </div>
 
               <p style="margin:6px 0 0;font-size:12.2px;color:var(--ui-faint);line-height:1.6;">
-                填写中转站后台调用日志中的单条请求 Input / Output / Cache Token 与实际扣除额度，即可直接反推出真实有效倍率，识破 billing_units 偷倍率与汇率暗箱。
+                填写中转站调用日志中的单条请求 Input / Output / Cache Token 与实际扣除额度，直接反推真实有效倍率，识破 billing_units 偷倍率与汇率暗箱。
               </p>
             </div>
           </div>
@@ -553,18 +568,30 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 <span>实际有效倍率反推结果</span>
               </div>
-              <span class="eco-badge is-ok" id="revBadge">待检测</span>
+              <span class="eco-badge is-bad" id="revBadge">疑似虚标偷倍率</span>
             </div>
             <div class="wb-pane-body wb-scroll">
               <div class="rev-hero">
                 <div>
                   <div class="kpi-lbl">实际有效倍率（相对官方原价）</div>
-                  <div class="rev-mult-big" id="revEffMult">1.00×</div>
-                  <div class="kpi-sub" id="revPremiumText" style="margin-top:4px;">相对标称 1.00×：偏差 0.0%</div>
+                  <div class="rev-mult-big" id="revEffMult">1.72×</div>
+                  <div class="kpi-sub" id="revPremiumText" style="margin-top:4px;">相对标称 1.00×：偏差 +72.0%</div>
                 </div>
                 <div style="text-align:right;">
                   <div class="kpi-lbl">相对标称溢价</div>
-                  <div style="font-size:24px;font-weight:780;font-variant-numeric:tabular-nums;" id="revPremiumPct">0.0%</div>
+                  <div style="font-size:24px;font-weight:780;font-variant-numeric:tabular-nums;" id="revPremiumPct">+72.0%</div>
+                </div>
+              </div>
+
+              <!-- Honesty spectrum bar -->
+              <div class="ab-pd-range-full">
+                <div class="ab-pd-range-labels">
+                  <span>折扣 0.2×</span>
+                  <span>官价 1.0×</span>
+                  <span>虚标警戒 1.7×+</span>
+                </div>
+                <div class="ab-pd-range-track">
+                  <div class="ab-pd-range-dot is-bad" id="revSpectrumDot" style="left:82%;"></div>
                 </div>
               </div>
 
@@ -591,7 +618,6 @@
         </div>
       </section>
 
-      <!-- Quiet Integrated Bottom Whisper Bar (Zero border-top) -->
       <div class="eco-whisper">
         <div class="eco-whisper-left">
           <span class="eco-whisper-dot" aria-hidden="true"></span>
@@ -611,8 +637,9 @@
 
   <div class="eco-toast" id="ecoToast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/aibuy-liquid-glass.js?v=20270102r129"></script>
-  <script src="./assets/aibuy-eco.js?v=20270102r129"></script>
-  <script src="./calc.js?v=20270102r129"></script>
+  <script src="./assets/aibuy-liquid-glass.js?v=20270102r130"></script>
+  <script src="./assets/aibuy-eco.js?v=20270102r130"></script>
+  <script src="./assets/brand-icons.js?v=20270102r130"></script>
+  <script src="./calc.js?v=20270102r130"></script>
 </body>
 </html>

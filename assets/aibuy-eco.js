@@ -1,8 +1,8 @@
 /* ==========================================================================
-   AIBuy Standalone Tool Shared Runtime (aibuy-eco.js · v1.2.0)
+   AIBuy Standalone Tool Shared Runtime (aibuy-eco.js · v1.3.0)
    - Percentage-coordinate 480ms button-center radial startViewTransition
-     (100% invariant to viewport aspect ratio, DPR, zoom, and scroll state)
-   - Resets BOTH toggle button and host capsule before measuring rect
+   - Main-site blur-slide rolling digits (ab-pd-d-roll)
+   - Dynamic filled range slider helper (syncRangeFill)
    - Safe Liquid Glass rescan helper, toast, clipboard, download, esc
    ========================================================================== */
 (function () {
@@ -140,9 +140,8 @@
   function initTheme() {
     var saved = getSavedTheme();
     var cur = root.getAttribute("data-theme");
-    if (saved) {
-      applyTheme(saved);
-    } else if (cur === "dark" || cur === "light") {
+    if (saved) applyTheme(saved);
+    else if (cur === "dark" || cur === "light") {
       root.style.colorScheme = cur;
       syncThemeAria();
     } else {
@@ -150,10 +149,91 @@
       applyTheme(prefersDark ? "dark" : "light");
     }
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
-      btn.addEventListener("click", function (ev) {
-        revealTheme(ev.currentTarget);
-      });
+      btn.addEventListener("click", function (ev) { revealTheme(ev.currentTarget); });
     });
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /* Main-site character-diff blur-slide rolling digits (ported from aibuy-price-detail.js) */
+  function rollText(el, nextText, numericVal) {
+    if (!el) return;
+    var nextStr = String(nextText == null ? "" : nextText);
+    var prevStr = el.getAttribute("data-roll-text");
+    if (prevStr === null) {
+      el.textContent = nextStr;
+      el.setAttribute("data-roll-text", nextStr);
+      if (numericVal != null) el.setAttribute("data-roll-num", String(numericVal));
+      return;
+    }
+    if (prevStr === nextStr) return;
+
+    var prevNum = parseFloat(el.getAttribute("data-roll-num"));
+    var isUp = true;
+    if (numericVal != null && Number.isFinite(prevNum)) {
+      isUp = numericVal >= prevNum;
+    }
+    el.setAttribute("data-roll-text", nextStr);
+    if (numericVal != null) el.setAttribute("data-roll-num", String(numericVal));
+
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || window.__aibuyThemeAnimating) {
+      el.textContent = nextStr;
+      return;
+    }
+
+    var pLen = prevStr.length, nLen = nextStr.length;
+    var minLen = Math.min(pLen, nLen);
+    var dir = isUp ? "is-up" : "is-down";
+    var html = "";
+    if (pLen === nLen) {
+      var pref = 0;
+      while (pref < minLen && prevStr.charAt(pref) === nextStr.charAt(pref)) pref++;
+      for (var i = 0; i < nLen; i++) {
+        if (i < pref || prevStr.charAt(i) === nextStr.charAt(i)) {
+          html += '<span class="ab-pd-d-static">' + esc(nextStr.charAt(i)) + '</span>';
+        } else {
+          html += '<span class="ab-pd-d-roll ' + dir + '">' +
+            '<span class="ab-pd-d-old">' + esc(prevStr.charAt(i)) + '</span>' +
+            '<span class="ab-pd-d-new">' + esc(nextStr.charAt(i)) + '</span>' +
+          '</span>';
+        }
+      }
+    } else {
+      var common = 0;
+      while (common < minLen && prevStr.charAt(common) === nextStr.charAt(common)) common++;
+      for (var j = 0; j < common; j++) {
+        html += '<span class="ab-pd-d-static">' + esc(nextStr.charAt(j)) + '</span>';
+      }
+      html += '<span class="ab-pd-d-roll ' + dir + '">' +
+        '<span class="ab-pd-d-old">' + esc(prevStr.slice(common)) + '</span>' +
+        '<span class="ab-pd-d-new">' + esc(nextStr.slice(common)) + '</span>' +
+      '</span>';
+    }
+    el.innerHTML = html;
+    clearTimeout(el.__rollTid);
+    el.__rollTid = setTimeout(function () {
+      if (el.getAttribute("data-roll-text") === nextStr) {
+        el.textContent = nextStr;
+      }
+    }, 380);
+  }
+
+  function syncRangeFill(rangeEl) {
+    if (!rangeEl) return;
+    var min = parseFloat(rangeEl.min) || 0;
+    var max = parseFloat(rangeEl.max) || 100;
+    var val = parseFloat(rangeEl.value);
+    if (!Number.isFinite(val)) val = min;
+    var pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+    rangeEl.style.setProperty("--range-pct", pct.toFixed(1) + "%");
   }
 
   function toast(msg) {
@@ -193,13 +273,8 @@
     var p = (navigator.clipboard && window.isSecureContext)
       ? navigator.clipboard.writeText(val).catch(function () { return fallbackCopy(val); })
       : fallbackCopy(val);
-    return p.then(function () {
-      toast(okMsg || "已复制到剪贴板");
-      return true;
-    }).catch(function () {
-      toast("复制失败，请手动选中复制");
-      return false;
-    });
+    return p.then(function () { toast(okMsg || "已复制到剪贴板"); return true; })
+            .catch(function () { toast("复制失败，请手动选中复制"); return false; });
   }
 
   function download(filename, content, mime) {
@@ -212,15 +287,6 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function () { URL.revokeObjectURL(url); }, 600);
-  }
-
-  function esc(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
   }
 
   function rescanGlass() {
@@ -249,6 +315,8 @@
   window.AIBuyEco = {
     applyTheme: applyTheme,
     revealTheme: revealTheme,
+    rollText: rollText,
+    syncRangeFill: syncRangeFill,
     toast: toast,
     copy: copy,
     download: download,
