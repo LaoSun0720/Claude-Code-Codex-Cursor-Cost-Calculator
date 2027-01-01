@@ -1,11 +1,11 @@
-# 2027 Claude Code / Codex / Cursor 真实成本与中转倍率反推计算台
+# CostLab · AI 编程成本与中转倍率反推 — from AIBuy
 
 > **在线交互工作台：** [https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/](https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/)
 
-AIBuy 开源生态 **v1.1.0** 双栏工作台，支持两大模式：
+**CostLab**（`from AIBuy`）**v1.2.0** 开源全视口双栏工作台，支持两大模式：
 
-- **订阅 vs API 测算**：内置 `轻度对话 / 日常编程 / 重度 Claude Code / 高并发 Agent` 四档预设，覆盖 `Claude Sonnet 4.6`、`Claude Opus 4.6`、`GPT-5.2 / Codex`、`Gemini 2.5 Pro`、`DeepSeek R1/V3` 可编辑费率与缓存命中率，实时对比官方 API、中转倍率与每日同步的 `aibuy.top` 订阅底价。
-- **中转倍率反推**：输入单条请求日志的 `Input / Output / Cache Read Tokens`、标称倍率与实际扣费（支持 `USD / CNY`），一键反推**实际有效倍率**、相对标称溢价 % 与月度多花差额，快速识破 `billing_units` 偷倍率。
+- **订阅 vs API**：内置 `轻度 / 日常编程 / 重度 Claude Code / 高并发 Agent` 四档预设，覆盖 `Claude Sonnet 4.6`、`Claude Opus 4.6`、`GPT-5.2 / Codex`、`Gemini 2.5 Pro`、`DeepSeek R1/V3` 可编辑费率与缓存命中率，实时对比官方 API、中转倍率与每日同步的 `aibuy.top` 订阅底价。
+- **倍率反推**：输入单条请求日志的 `Input / Output / Cache Read Tokens`、标称倍率与实际扣费（支持 `USD / CNY`），一键反推**实际有效倍率**、相对标称溢价 % 与月度多花差额，快速识破 `billing_units` 偷倍率。
 
 ## 今日订阅参考底价（每 12 小时自动同步）
 
@@ -37,6 +37,6 @@ python3 -m unittest test_calc.py
 
 - [aibuy.top/deals](https://aibuy.top/deals)（完整 145+ 规格去噪比价） ｜ [03 号回本攻略](https://aibuy.top/guides/03-claude-max-api-break-even.html) ｜ [防骗黑名单](https://aibuy.top/risk)
 - [Sub2API-NewAPI-Relay-Benchmark-CN](https://github.com/LaoSun0720/Sub2API-NewAPI-Relay-Benchmark-CN)（检测中转站 Claude `billing_units` 1.7× 虚标偷倍率）
-- [Local-2FA-TOTP-Vault-CN](https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/)（离线本地 2FA 与卡密转换台）
+- [KeyMint · 离线 2FA 与卡密工作台](https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/)
 
-MIT License © 2027 AIBuy
+MIT License © 2027 CostLab · from AIBuy

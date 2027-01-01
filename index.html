@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#e9eef6" />
-  <title>AIBuy AI 编程回本计算台 — 订阅 vs API 与中转倍率反推</title>
-  <meta name="description" content="对比 Claude Sonnet/Opus 4.6、GPT-5.2/Codex、Gemini 2.5 Pro、DeepSeek 的官方 API、中转 API 与订阅实时底价，内置中转站有效倍率反推检测，每日自动同步 aibuy.top 行情。" />
+  <meta name="theme-color" content="#e8eef6" />
+  <title>CostLab · AI 编程成本与倍率反推 — from AIBuy</title>
+  <meta name="description" content="CostLab（from AIBuy）：对比 Claude Sonnet/Opus 4.6、GPT-5.2/Codex、Gemini 2.5 Pro、DeepSeek 官方 API、中转折算与订阅实时底价，内置单次请求中转倍率反推。" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <script>
     (function () {
@@ -15,16 +15,18 @@
           t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
         document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", t === "dark" ? "#0b101b" : "#e9eef6");
+        if (m) m.setAttribute("content", t === "dark" ? "#0b101b" : "#e8eef6");
       } catch (_e) {}
     })();
   </script>
-  <link rel="stylesheet" href="./assets/aibuy-liquid-glass.css?v=20270102r128p2" />
-  <link rel="stylesheet" href="./assets/aibuy-eco.css?v=20270102r128p2" />
+  <link rel="stylesheet" href="./assets/aibuy-liquid-glass.css?v=20270102r129" />
+  <link rel="stylesheet" href="./assets/aibuy-eco.css?v=20270102r129" />
   <style>
-    /* Page-specific styles for AI Coding Cost & Relay Multiplier Workbench */
-    .rate-grid {
+    /* CostLab borderless open-canvas layout (zero boxes around KPIs/verdicts/rows, zero horizontal bars) */
+    .rate-grid,
+    .fx-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
@@ -33,13 +35,13 @@
     .slider-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .slider-item {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .slider-head {
@@ -47,54 +49,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12.2px;
+      font-size: 12px;
       color: var(--ui-muted);
       font-weight: 600;
     }
 
     .slider-num {
-      width: 82px;
-      height: 28px;
+      width: 78px;
+      height: 27px;
       padding: 0 8px;
       border-radius: 10px;
       text-align: right;
       font-variant-numeric: tabular-nums;
-      font-size: 12.5px;
+      font-size: 12.2px;
     }
 
-    .fx-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    /* Right-pane KPIs (single-layer hairline layout) */
+    /* Open-canvas borderless 3-column KPI row (matches aibuy.top ab-pd-kpi-grid) */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      border-radius: 18px;
-      border: 1px solid var(--ui-border-soft);
-      background: var(--ui-surface-raised);
-      overflow: hidden;
+      gap: 14px 18px;
+      padding: 4px 2px 2px;
+      flex: 0 0 auto;
     }
 
     .kpi-cell {
-      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
-      border-right: 1px solid var(--ui-border-soft);
-    }
-
-    .kpi-cell:last-child {
-      border-right: 0;
     }
 
     .kpi-lbl {
-      font-size: 11.6px;
-      font-weight: 650;
+      font-size: 11.4px;
+      font-weight: 600;
       color: var(--ui-faint);
       white-space: nowrap;
       overflow: hidden;
@@ -102,12 +90,12 @@
     }
 
     .kpi-val {
-      font-size: clamp(20px, 2.2vw, 25px);
+      font-size: clamp(22px, 2.4vw, 28px);
       font-weight: 780;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       color: var(--ui-text);
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .kpi-val.is-best {
@@ -122,34 +110,33 @@
       white-space: nowrap;
     }
 
+    /* Borderless inline verdict (pill + sentence, ZERO outer frame) */
     .verdict-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 10px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--ui-border-soft);
-      background: transparent;
-      font-size: 12.8px;
+      padding: 2px 2px 4px;
+      font-size: 12.6px;
       color: var(--ui-text-body);
+      flex: 0 0 auto;
     }
 
     /* Sorted Comparison Bars */
     .bars-wrap {
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      padding: 4px 0;
+      gap: 8px;
+      padding: 4px 2px 8px;
+      flex: 0 0 auto;
     }
 
     .bar-row {
       display: grid;
-      grid-template-columns: minmax(140px, 195px) minmax(0, 1fr) 92px;
+      grid-template-columns: minmax(136px, 190px) minmax(0, 1fr) 86px;
       align-items: center;
       gap: 10px;
-      font-size: 12.5px;
+      font-size: 12.4px;
     }
 
     .bar-name {
@@ -162,11 +149,11 @@
 
     .bar-row.is-best .bar-name {
       color: var(--ui-emerald);
-      font-weight: 720;
+      font-weight: 700;
     }
 
     .bar-track {
-      height: 10px;
+      height: 8px;
       border-radius: 999px;
       background: var(--ui-track-bg);
       overflow: hidden;
@@ -179,17 +166,9 @@
       transition: width 260ms var(--aibuy-spring);
     }
 
-    .bar-row.is-best .bar-fill {
-      background: linear-gradient(90deg, #10b981, #16a34a);
-    }
-
-    .bar-row.is-relay .bar-fill {
-      background: linear-gradient(90deg, #6366f1, #3b82f6);
-    }
-
-    .bar-row.is-api .bar-fill {
-      background: linear-gradient(90deg, #64748b, #475569);
-    }
+    .bar-row.is-best .bar-fill { background: linear-gradient(90deg, #10b981, #059669); }
+    .bar-row.is-relay .bar-fill { background: linear-gradient(90deg, #6366f1, #3b82f6); }
+    .bar-row.is-api .bar-fill { background: linear-gradient(90deg, #94a3b8, #64748b); }
 
     .bar-val {
       text-align: right;
@@ -199,43 +178,45 @@
       white-space: nowrap;
     }
 
-    /* Section divider label */
+    /* Quiet borderless section caption (NO border-top!) */
     .sec-caption {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 11.8px;
+      font-weight: 650;
       color: var(--ui-faint);
-      padding-top: 6px;
-      border-top: 1px solid var(--ui-border-soft);
+      padding: 6px 2px 0;
+      flex: 0 0 auto;
     }
 
     .live-table-scroll {
-      max-height: 220px;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow: auto;
     }
 
-    /* Relay Multiplier Reverse-Calculator */
+    /* Relay Multiplier Reverse-Calculator (open-canvas borderless) */
     .rev-hero {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 20px 22px;
+      padding: 18px 22px;
       border-radius: 20px;
-      border: 1px solid var(--ui-border-soft);
-      background: var(--ui-surface-raised);
+      background: var(--ui-well);
+      border: 0;
       flex-wrap: wrap;
+      flex: 0 0 auto;
     }
 
     .rev-mult-big {
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(34px, 4.2vw, 48px);
+      font-size: clamp(36px, 4.4vw, 50px);
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.08;
+      letter-spacing: -0.025em;
+      line-height: 1.06;
       color: var(--ui-text);
       font-variant-numeric: tabular-nums;
     }
@@ -244,12 +225,12 @@
     .rev-mult-big.is-warn { color: var(--ui-warn-ink); }
     .rev-mult-big.is-bad { color: var(--ui-danger-ink); }
 
+    /* Borderless breakdown rows (ZERO horizontal divider lines!) */
     .rev-breakdown {
       display: flex;
       flex-direction: column;
-      border-radius: 16px;
-      border: 1px solid var(--ui-border-soft);
-      overflow: hidden;
+      gap: 2px;
+      flex: 0 0 auto;
     }
 
     .rev-row {
@@ -257,13 +238,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--ui-border-soft);
+      padding: 9px 12px;
+      border-radius: 10px;
       font-size: 13px;
+      transition: background-color 120ms ease;
     }
 
-    .rev-row:last-child {
-      border-bottom: 0;
+    .rev-row:hover {
+      background: var(--ui-well);
     }
 
     .rev-row span {
@@ -286,25 +268,26 @@
     .inline-links {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 12.4px;
+      padding: 0 2px;
     }
 
     .inline-links a {
       font-weight: 600;
     }
 
+    @media (max-width: 900px) {
+      .live-table-scroll {
+        overflow: visible;
+      }
+    }
+
     @media (max-width: 720px) {
       .kpi-strip {
-        grid-template-columns: 1fr;
-      }
-      .kpi-cell {
-        border-right: 0;
-        border-bottom: 1px solid var(--ui-border-soft);
-      }
-      .kpi-cell:last-child {
-        border-bottom: 0;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 14px;
       }
       .rate-grid,
       .fx-grid,
@@ -312,59 +295,49 @@
         grid-template-columns: 1fr 1fr;
       }
       .bar-row {
-        grid-template-columns: 120px minmax(0, 1fr) 76px;
+        grid-template-columns: 112px minmax(0, 1fr) 72px;
         font-size: 12px;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Fixed Floating-Capsule Liquid Glass Topbar (Canonical AIBuy Ecosystem) -->
+  <!-- Full-Width Fixed Floating-Capsule Topbar (Standalone CostLab · from AIBuy) -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="https://aibuy.top" target="_blank" rel="noopener" aria-label="返回 AIBuy 主站">
-        <svg class="brand-lockup" viewBox="0 0 118 24" role="img" aria-label="AIBuy Cost">
-          <text x="0" y="18.5" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC', sans-serif" font-size="19" font-weight="820" letter-spacing="-0.04em" class="word-aibuy">AIBuy</text>
-          <text x="61" y="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="750" letter-spacing="0.02em" class="word-sub">Cost</text>
+      <a class="brand" href="https://aibuy.top" target="_blank" rel="noopener" aria-label="CostLab from AIBuy">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12h4l3-7 4 14 3-7h4"/>
         </svg>
+        <span class="brand-name">CostLab</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-from">from AIBuy</span>
       </a>
 
       <nav class="mcp-nav-pill" id="costModeNav" data-liquid-glass="segmented" data-lg-key="cost-main-nav" role="tablist" aria-label="计算模式">
-        <button type="button" role="tab" class="is-active active" aria-selected="true" data-mode="calc">订阅 vs API 测算</button>
-        <button type="button" role="tab" aria-selected="false" data-mode="relay">中转倍率反推</button>
+        <button type="button" role="tab" class="is-active active" aria-selected="true" data-mode="calc">订阅 vs API</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="relay">倍率反推</button>
       </nav>
 
-      <div class="topbar-right">
-        <a class="eco-home-pill" href="https://aibuy.top/deals" target="_blank" rel="noopener">
-          <span>AIBuy 主站</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="top-actions">
+        <a class="top-actions-link" href="https://aibuy.top/deals" target="_blank" rel="noopener">
+          <span>AIBuy</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
           </svg>
         </a>
-        <div class="mcp-actions-pill">
-          <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换到暗色模式">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-          </button>
-        </div>
+        <span class="top-actions-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="切换到暗色模式">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="eco-main">
-    <div class="eco-subhead">
-      <div class="eco-subhead-titles">
-        <h1>AI 编程回本计算与中转倍率反推台</h1>
-        <p>左栏调节每日 Token 消耗与费率参数，右栏实时对比官方 API、中转折算与每日同步的 aibuy.top 订阅底价。</p>
-      </div>
-      <div class="eco-meta-badges">
-        <span class="eco-meta-chip"><span class="dot"></span><span id="syncBadge">行情加载中…</span></span>
-        <span class="eco-meta-chip"><span class="dot dot-blue"></span>每 12h 自动同步</span>
-      </div>
-    </div>
-
+  <main class="eco-shell">
     <div class="wb-frame">
-      <!-- MODE 1: Subscription vs API Cost Calculator (50/50 Split Pane) -->
+      <!-- MODE 1: Subscription vs API Cost Calculator -->
       <section class="wb-panel" id="panel-calc" role="tabpanel">
         <div class="wb-split">
           <div class="wb-pane wb-pane-left">
@@ -374,11 +347,11 @@
                 <span>用量与费率参数</span>
               </div>
             </div>
-            <div class="wb-pane-body">
+            <div class="wb-pane-body wb-scroll" style="gap:12px;">
               <div class="eco-field">
                 <span class="eco-label">场景预设</span>
                 <div class="mcp-lg-seg is-compact is-wrap" id="segPresets" data-liquid-glass="segmented" data-lg-key="cost-presets" role="tablist">
-                  <button type="button" data-preset="light">轻度对话</button>
+                  <button type="button" data-preset="light">轻度</button>
                   <button type="button" class="is-active active" aria-selected="true" data-preset="daily">日常编程</button>
                   <button type="button" data-preset="heavy">重度 Claude Code</button>
                   <button type="button" data-preset="agent">高并发 Agent</button>
@@ -462,9 +435,9 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>
                 <span>月度真实成本与回本结论</span>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="copyReportBtn">复制测算结论</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyReportBtn">复制结论</button>
             </div>
-            <div class="wb-pane-body">
+            <div class="wb-pane-body" style="gap:10px;">
               <div class="kpi-strip">
                 <div class="kpi-cell">
                   <span class="kpi-lbl">官方 API 月估</span>
@@ -484,8 +457,8 @@
               </div>
 
               <div class="verdict-row">
-                <span id="verdictText">正在计算回本临界点…</span>
                 <span class="eco-badge is-ok" id="verdictBadge">推荐订阅</span>
+                <span id="verdictText">正在计算回本临界点…</span>
               </div>
 
               <div class="bars-wrap" id="costBars"></div>
@@ -515,7 +488,7 @@
         </div>
       </section>
 
-      <!-- MODE 2: Relay Effective Multiplier Reverse Calculator (50/50 Split Pane) -->
+      <!-- MODE 2: Relay Effective Multiplier Reverse Calculator -->
       <section class="wb-panel" id="panel-relay" role="tabpanel" hidden>
         <div class="wb-split">
           <div class="wb-pane wb-pane-left">
@@ -526,7 +499,7 @@
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="revSampleBtn">填入 1.7× 虚标样例</button>
             </div>
-            <div class="wb-pane-body">
+            <div class="wb-pane-body wb-scroll">
               <div class="eco-field">
                 <label class="eco-label" for="revModel">计费模型</label>
                 <select id="revModel" class="eco-select"></select>
@@ -568,8 +541,8 @@
                 </div>
               </div>
 
-              <p style="margin:4px 0 0;font-size:12.2px;color:var(--ui-faint);line-height:1.6;">
-                提示：填写中转站后台「调用日志」中的单条请求 Input / Output / Cache Token 与实际扣除额度，即可直接反推出真实有效倍率，识破 billing_units 偷倍率与汇率暗箱。
+              <p style="margin:6px 0 0;font-size:12.2px;color:var(--ui-faint);line-height:1.6;">
+                填写中转站后台调用日志中的单条请求 Input / Output / Cache Token 与实际扣除额度，即可直接反推出真实有效倍率，识破 billing_units 偷倍率与汇率暗箱。
               </p>
             </div>
           </div>
@@ -582,7 +555,7 @@
               </div>
               <span class="eco-badge is-ok" id="revBadge">待检测</span>
             </div>
-            <div class="wb-pane-body">
+            <div class="wb-pane-body wb-scroll">
               <div class="rev-hero">
                 <div>
                   <div class="kpi-lbl">实际有效倍率（相对官方原价）</div>
@@ -617,26 +590,29 @@
           </div>
         </div>
       </section>
+
+      <!-- Quiet Integrated Bottom Whisper Bar (Zero border-top) -->
+      <div class="eco-whisper">
+        <div class="eco-whisper-left">
+          <span class="eco-whisper-dot" aria-hidden="true"></span>
+          <span id="syncBadge">行情加载中…</span>
+          <span>· 每 12h 更新</span>
+        </div>
+        <nav class="eco-whisper-links" aria-label="AIBuy 生态导航">
+          <a href="https://aibuy.top/deals" target="_blank" rel="noopener">AIBuy 比价</a>
+          <a href="https://aibuy.top/risk" target="_blank" rel="noopener">防骗</a>
+          <a href="https://mcp.aibuy.top" target="_blank" rel="noopener">MCP</a>
+          <a href="https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/" target="_blank" rel="noopener">KeyMint</a>
+          <a href="https://github.com/LaoSun0720/Claude-Code-Codex-Cursor-Cost-Calculator" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
     </div>
   </main>
 
-  <footer class="eco-footer">
-    <div class="eco-footer-brand">
-      <span>AIBuy Open-Source · v1.1.0 · MIT License</span>
-    </div>
-    <nav class="eco-footer-links" aria-label="AIBuy 生态导航">
-      <a href="https://aibuy.top/deals" target="_blank" rel="noopener">AIBuy 全网比价</a>
-      <a href="https://aibuy.top/risk" target="_blank" rel="noopener">防骗黑名单</a>
-      <a href="https://mcp.aibuy.top" target="_blank" rel="noopener">MCP 接入</a>
-      <a href="https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/" target="_blank" rel="noopener">离线 2FA 与卡密台</a>
-      <a href="https://github.com/LaoSun0720/Claude-Code-Codex-Cursor-Cost-Calculator" target="_blank" rel="noopener">GitHub 源码</a>
-    </nav>
-  </footer>
-
   <div class="eco-toast" id="ecoToast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/aibuy-liquid-glass.js?v=20270102r128"></script>
-  <script src="./assets/aibuy-eco.js?v=20270102r128"></script>
-  <script src="./calc.js?v=20270102r128"></script>
+  <script src="./assets/aibuy-liquid-glass.js?v=20270102r129"></script>
+  <script src="./assets/aibuy-eco.js?v=20270102r129"></script>
+  <script src="./calc.js?v=20270102r129"></script>
 </body>
 </html>

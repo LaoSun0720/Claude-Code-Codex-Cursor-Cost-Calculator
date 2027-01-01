@@ -1,8 +1,9 @@
 /* ==========================================================================
-   AIBuy Open-Source Workbench Shared Runtime (aibuy-eco.js · v1.1.0)
-   - Canonical 480ms button-center radial startViewTransition theme reveal
-   - Safe Liquid Glass rescan helper on tab/panel reveal
-   - Toast, clipboard fallback, HTML escaping, file download helper
+   AIBuy Standalone Tool Shared Runtime (aibuy-eco.js · v1.2.0)
+   - Percentage-coordinate 480ms button-center radial startViewTransition
+     (100% invariant to viewport aspect ratio, DPR, zoom, and scroll state)
+   - Resets BOTH toggle button and host capsule before measuring rect
+   - Safe Liquid Glass rescan helper, toast, clipboard, download, esc
    ========================================================================== */
 (function () {
   "use strict";
@@ -21,9 +22,10 @@
   function applyTheme(next) {
     var t = next === "dark" ? "dark" : "light";
     root.setAttribute("data-theme", t);
+    root.style.colorScheme = t;
     try { localStorage.setItem(THEME_KEY, t); } catch (_e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0b101b" : "#e9eef6");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0b101b" : "#e8eef6");
     syncThemeAria();
   }
 
@@ -43,8 +45,13 @@
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var S = window.__aibuyGpuWaveState || (window.__aibuyGpuWaveState = { sess: null });
 
+    var targetBtn = btn || document.querySelector("[data-theme-toggle]");
     if (typeof window.__aibuyResetLiquidBtn === "function") {
-      try { window.__aibuyResetLiquidBtn(btn); } catch (_e) {}
+      try { window.__aibuyResetLiquidBtn(targetBtn); } catch (_e) {}
+      var hostPill = targetBtn && targetBtn.closest ? targetBtn.closest(".top-actions, .mcp-actions-pill") : null;
+      if (hostPill && hostPill !== targetBtn) {
+        try { window.__aibuyResetLiquidBtn(hostPill); } catch (_e) {}
+      }
     }
 
     var clean = function (s) {
@@ -71,12 +78,12 @@
     if (S.sess && !S.sess.cleaned) {
       if (!S.sess.ready) {
         S.sess.queued = (S.sess.queued || 0) + 1;
-        S.sess.qBtn = btn || S.sess.btn;
+        S.sess.qBtn = targetBtn || S.sess.btn;
         return;
       }
       var flip = S.sess.target === "dark" ? "light" : "dark";
       clean(S.sess);
-      revealTheme(btn, flip);
+      revealTheme(targetBtn, flip);
       return;
     }
 
@@ -85,13 +92,16 @@
       return;
     }
 
-    var targetBtn = btn || document.querySelector("[data-theme-toggle]");
     var rect = targetBtn && targetBtn.getBoundingClientRect ? targetBtn.getBoundingClientRect() : null;
-    var vw = window.innerWidth || root.clientWidth || 1280;
-    var vh = window.innerHeight || root.clientHeight || 720;
+    var vw = root.clientWidth || window.innerWidth || 1280;
+    var vh = root.clientHeight || window.innerHeight || 720;
     var ox = (rect && rect.width > 0) ? (rect.left + rect.width / 2) : (vw - 36);
     var oy = (rect && rect.height > 0) ? (rect.top + rect.height / 2) : 28;
+    var oxPct = ((ox / vw) * 100).toFixed(3) + "%";
+    var oyPct = ((oy / vh) * 100).toFixed(3) + "%";
     var maxR = Math.ceil(Math.hypot(Math.max(ox, vw - ox), Math.max(oy, vh - oy))) + 24;
+    var maxRPct = ((maxR / (Math.hypot(vw, vh) / Math.SQRT2)) * 100 + 2).toFixed(2) + "%";
+
     var ns = { btn: targetBtn, target: next, vt: null, anim: null, ready: false, cleaned: false, queued: 0, qBtn: null, guard: 0 };
     S.sess = ns;
     window.__aibuyThemeAnimating = true;
@@ -110,8 +120,8 @@
         var an = root.animate(
           {
             clipPath: [
-              "circle(0px at " + ox.toFixed(1) + "px " + oy.toFixed(1) + "px)",
-              "circle(" + maxR + "px at " + ox.toFixed(1) + "px " + oy.toFixed(1) + "px)"
+              "circle(0% at " + oxPct + " " + oyPct + ")",
+              "circle(" + maxRPct + " at " + oxPct + " " + oyPct + ")"
             ]
           },
           { duration: 480, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)", fill: "both" }
@@ -133,6 +143,7 @@
     if (saved) {
       applyTheme(saved);
     } else if (cur === "dark" || cur === "light") {
+      root.style.colorScheme = cur;
       syncThemeAria();
     } else {
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
