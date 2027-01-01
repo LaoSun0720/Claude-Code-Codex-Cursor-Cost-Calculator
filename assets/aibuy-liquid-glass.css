@@ -1,0 +1,617 @@
+/* ============================================================================
+ * AIBuy MCP × Main-Site Real Optical Liquid Glass & Coupled Drag Stylesheet
+ * Ported verbatim from aibuy.top / shop.aibuy.top:
+ * - Snell's-law SVG feDisplacementMap portal lens (#aibuy-lg-portal .aibuy-lg-lens)
+ * - Magnified mirror clone refraction on press-and-hold / drag
+ * - Rotating chromatic conic specular rim (iOS 26 Liquid Glass prism)
+ * - Floating capsule & button elastic drag + 145ms hold lift (1.026x) + coupling
+ * ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  --lg-bar-bg: rgba(255, 255, 255, 0.84);
+  --lg-bar-rim: rgba(255, 255, 255, 0.94);
+  --lg-ink: #172338;
+  --lg-accent: #2563eb;
+  --lg-select-bg: rgba(255, 255, 255, 0.96);
+  --lg-lens-bg: rgba(255, 255, 255, 0.36);
+  --lg-back: #e9eef6;
+}
+
+html[data-theme="dark"] {
+  --lg-bar-bg: rgba(15, 24, 43, 0.82);
+  --lg-bar-rim: rgba(255, 255, 255, 0.20);
+  --lg-ink: #c7d5f4;
+  --lg-accent: #60a5fa;
+  --lg-select-bg: rgba(59, 130, 246, 0.28);
+  --lg-lens-bg: rgba(32, 79, 181, 0.32);
+  --lg-back: #0b101b;
+}
+
+/* Track container managed by real Liquid Glass engine */
+[data-aibuy-lg="1"] {
+  position: relative !important;
+  overflow: visible !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  touch-action: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+[data-aibuy-lg="1"][data-lg-scrollable="1"] {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y !important;
+  max-width: 100% !important;
+}
+[data-aibuy-lg="1"][data-lg-scrollable="1"]::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+[data-aibuy-lg="1"][data-lg-lifted="1"] {
+  z-index: 20 !important;
+}
+
+[data-aibuy-lg="1"] > button,
+[data-aibuy-lg="1"] > a {
+  position: relative !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  cursor: grab !important;
+  transition: color 160ms ease !important;
+}
+
+[data-aibuy-lg="1"][data-lg-dragging="1"] > button,
+[data-aibuy-lg="1"][data-lg-dragging="1"] > a {
+  cursor: grabbing !important;
+}
+
+/* Resting tactile pill thumb inside track */
+.aibuy-lg-select {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  border-radius: 999px !important;
+  background: var(--lg-select-bg) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -0.5px 0 rgba(10, 23, 50, 0.06),
+    0 3px 10px -2px rgba(7, 16, 37, 0.16),
+    0 0 0 0.5px rgba(9, 21, 48, 0.07) !important;
+  will-change: transform;
+}
+
+html[data-theme="dark"] .aibuy-lg-select {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(96, 165, 250, 0.26),
+    0 3px 10px -2px rgba(0, 0, 0, 0.44) !important;
+}
+
+/* Active & lifted label color states */
+[data-aibuy-lg="1"]:not([data-lg-lifted="1"]) > button.active,
+[data-aibuy-lg="1"]:not([data-lg-lifted="1"]) > button.is-active,
+[data-aibuy-lg="1"]:not([data-lg-lifted="1"]) > a.active,
+[data-aibuy-lg="1"]:not([data-lg-lifted="1"]) > a.is-active,
+[data-aibuy-lg="1"]:not([data-lg-lifted="1"]) > [aria-selected="true"],
+[data-aibuy-lg="1"]:not([data-lg-lifted="1"]) > [aria-current="page"] {
+  color: var(--lg-accent) !important;
+  font-weight: 650 !important;
+  text-shadow: 0 0 0.3px currentColor !important;
+}
+
+[data-aibuy-lg="1"][data-lg-lifted="1"] > button,
+[data-aibuy-lg="1"][data-lg-lifted="1"] > a {
+  color: var(--ui-muted, var(--muted, #64748b)) !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"] [data-aibuy-lg="1"][data-lg-lifted="1"] > button,
+html[data-theme="dark"] [data-aibuy-lg="1"][data-lg-lifted="1"] > a {
+  color: rgba(206, 212, 221, 0.68) !important;
+}
+
+/* Floating Fixed Portal & Real Optical Snell's-Law Liquid Glass Lens */
+#aibuy-lg-portal {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  z-index: 99999 !important;
+}
+
+.aibuy-lg-lens {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 6 !important;
+  pointer-events: none !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+  opacity: 0;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  transform-origin: 50% 50% !important;
+  contain: layout paint style !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    radial-gradient(120% 95% at var(--lg-sheen-x, 50%) 0%, rgba(255, 255, 255, 0.50), rgba(239, 241, 244, 0.18) 54%, rgba(10, 24, 54, 0.05)),
+    var(--lg-back, #e9eef6) !important;
+  box-shadow:
+    0 0 0 1px rgba(10, 23, 50, 0.24),
+    0 14px 30px -6px rgba(8, 18, 40, 0.26),
+    0 2px 6px -1px rgba(8, 18, 40, 0.12) !important;
+  will-change: transform;
+}
+
+html[data-theme="dark"] .aibuy-lg-lens {
+  background:
+    radial-gradient(120% 95% at var(--lg-sheen-x, 50%) 0%, rgba(255, 255, 255, 0.14), rgba(11, 26, 57, 0.28) 56%, rgba(4, 11, 24, 0.36)),
+    var(--lg-back, #0b101b) !important;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.72),
+    0 0 0 1.5px rgba(206, 219, 249, 0.26),
+    0 16px 34px -6px rgba(0, 0, 0, 0.65),
+    0 2px 8px -2px rgba(0, 0, 0, 0.38) !important;
+}
+
+.aibuy-lg-lens .aibuy-lg-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+.aibuy-lg-lens .aibuy-lg-mirror {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  transform-origin: 0 0 !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  will-change: transform;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"] {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  transform: none !important;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"]::before {
+  display: none !important;
+  opacity: 0 !important;
+  content: none !important;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"]::after {
+  content: "" !important;
+  display: block !important;
+  opacity: 1 !important;
+  position: absolute !important;
+  inset: 4px 4px !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  background: rgba(255, 255, 255, 0.30) !important;
+  box-shadow:
+    inset 0 0 0 1.25px rgba(12, 29, 66, 0.30),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+html[data-theme="dark"] .aibuy-lg-mirror > [data-lg-copy="1"]::after {
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow:
+    inset 0 0 0 1.25px rgba(201, 217, 251, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.56),
+    inset 0 -1px 0 rgba(153, 179, 235, 0.34) !important;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"]:is(.ab-sh-seg, .ab-pd-seg, .ab-poster-theme-seg, .aibuy-mob-seg, .aibuy-smodal-scopes, .aibuy-hub-minitabs)::after {
+  inset: 3px 3px !important;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"] > .aibuy-lg-select,
+.aibuy-lg-mirror > [data-lg-copy="1"] > .aibuy-lg-lens {
+  display: none !important;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"] > button,
+.aibuy-lg-mirror > [data-lg-copy="1"] > a {
+  z-index: 2 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  text-decoration: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--lg-accent) !important;
+  font-weight: 650 !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.aibuy-lg-mirror > [data-lg-copy="1"] > button svg,
+.aibuy-lg-mirror > [data-lg-copy="1"] > a svg {
+  color: var(--lg-accent) !important;
+}
+
+/* Rotating Chromatic Conic Specular Rim (Apple iOS 26 Liquid Glass Prism) */
+.aibuy-lg-rim {
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.68),
+    inset 1px 0 1px rgba(255, 255, 255, 0.48),
+    inset -1px 0 1px rgba(255, 255, 255, 0.48) !important;
+}
+
+.aibuy-lg-rim:before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border-radius: inherit !important;
+  padding: 1.25px !important;
+  box-sizing: border-box !important;
+  background: conic-gradient(
+    from var(--lg-rim-ang, 200deg),
+    rgba(255, 255, 255, 0.90),
+    rgba(87, 137, 244, 0.58),
+    rgba(164, 152, 255, 0.50),
+    rgba(255, 134, 96, 0.46),
+    rgba(255, 255, 255, 0.84),
+    rgba(96, 165, 250, 0.52),
+    rgba(255, 255, 255, 0.90)
+  ) !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0) !important;
+  -webkit-mask-composite: xor !important;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) !important;
+  opacity: 0.64 !important;
+}
+
+html[data-theme="dark"] .aibuy-lg-rim {
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.64),
+    inset 0 -1px 0.5px rgba(184, 205, 250, 0.38),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.46) !important;
+}
+
+html[data-theme="dark"] .aibuy-lg-rim:before {
+  opacity: 0.52 !important;
+}
+
+/* Segmented Liquid Glass Track Surface (MCP demos, category filter, mode switcher) */
+.mcp-lg-seg[data-liquid-glass="segmented"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  max-width: 100%;
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  background: rgba(221, 229, 242, 0.78);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 2px rgba(7, 16, 37, 0.06),
+    0 4px 14px -6px rgba(7, 16, 37, 0.12);
+}
+
+html[data-theme="dark"] .mcp-lg-seg[data-liquid-glass="segmented"] {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(9, 15, 28, 0.78);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 4px 14px -6px rgba(0, 0, 0, 0.46);
+}
+
+.mcp-lg-seg[data-liquid-glass="segmented"] > button {
+  appearance: none;
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ui-muted, #475569);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.mcp-lg-seg[data-liquid-glass="segmented"] > button:hover {
+  color: var(--ui-text, #0f172a);
+}
+
+.mcp-lg-seg.is-mode-seg > button {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 12.8px;
+}
+
+.mcp-lg-seg.is-cat-filter > button {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+/* Desktop & Mobile Floating Topbar Nav Direct-Children Pill Layout */
+.mcp-nav-pill[data-liquid-glass="segmented"] {
+  pointer-events: auto;
+  height: 44px;
+  padding: 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--ui-border-card, var(--border-card, rgba(15, 23, 42, 0.13)));
+  background: var(--lg-bar-bg);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: var(--lg-capsule-shadow, var(--capsule-shadow, 0 8px 20px -12px rgba(15, 23, 42, 0.18)));
+  flex-shrink: 0;
+}
+
+.mcp-nav-pill[data-liquid-glass="segmented"] > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: var(--ui-muted, var(--muted, #475569));
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mcp-nav-pill[data-liquid-glass="segmented"] > a:hover {
+  color: var(--ui-text, var(--ink, #0f172a));
+}
+
+/* Prevent native browser URL drag from cancelling Liquid Glass drag */
+[data-aibuy-lg="1"] a,
+[data-aibuy-lg="1"] a *,
+[data-liquid-glass="segmented"] a,
+[data-liquid-glass="segmented"] a *,
+.topbar a,
+.topbar a *,
+.mcp-actions-pill,
+.mcp-actions-pill *,
+.btn,
+.btn *,
+.button,
+.button * {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* Floating Capsules & Primary/Secondary Buttons — Authentic Elastic Drag & 145ms Hold Lift */
+.topbar .brand,
+.topbar .mcp-actions-pill,
+.btn,
+.endpoint-copy-btn,
+.agent-replay,
+.prompt-capsule,
+.quick-pill-btn,
+.button,
+.quick-btn {
+  touch-action: none;
+  will-change: translate, scale;
+}
+
+.topbar .brand,
+.topbar .mcp-actions-pill {
+  cursor: grab;
+}
+
+.topbar .brand[data-lg-btn-active="1"],
+.topbar .mcp-actions-pill[data-lg-btn-active="1"],
+.btn[data-lg-btn-active="1"],
+.endpoint-copy-btn[data-lg-btn-active="1"],
+.agent-replay[data-lg-btn-active="1"],
+.prompt-capsule[data-lg-btn-active="1"],
+.quick-pill-btn[data-lg-btn-active="1"],
+.button[data-lg-btn-active="1"],
+.quick-btn[data-lg-btn-active="1"] {
+  transform: none !important;
+  transition: color 150ms ease, box-shadow 180ms ease, background-color 150ms ease !important;
+}
+
+.topbar .brand[data-lg-btn-dragging="1"],
+.topbar .mcp-actions-pill[data-lg-btn-dragging="1"],
+.btn-secondary[data-lg-btn-dragging="1"],
+.agent-replay[data-lg-btn-dragging="1"],
+.prompt-capsule[data-lg-btn-dragging="1"],
+.quick-pill-btn[data-lg-btn-dragging="1"],
+.button-secondary[data-lg-btn-dragging="1"],
+.quick-btn[data-lg-btn-dragging="1"] {
+  cursor: grabbing !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 0 0 1px rgba(37, 99, 235, 0.24),
+    0 16px 34px -10px rgba(15, 23, 42, 0.24) !important;
+}
+
+html[data-theme="dark"] .topbar .brand[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .topbar .mcp-actions-pill[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .btn-secondary[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .agent-replay[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .prompt-capsule[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .quick-pill-btn[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .button-secondary[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .quick-btn[data-lg-btn-dragging="1"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(96, 165, 250, 0.34),
+    0 18px 38px -10px rgba(0, 0, 0, 0.72) !important;
+}
+
+/* Luminous blue lift glow for primary blue Liquid Glass buttons on hold/drag */
+.btn-primary[data-lg-btn-dragging="1"],
+.endpoint-copy-btn[data-lg-btn-dragging="1"],
+.button-primary[data-lg-btn-dragging="1"] {
+  cursor: grabbing !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 0 0 1px rgba(147, 197, 253, 0.42),
+    0 14px 30px -6px rgba(37, 99, 235, 0.52) !important;
+}
+
+html[data-theme="dark"] .btn-primary[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .endpoint-copy-btn[data-lg-btn-dragging="1"],
+html[data-theme="dark"] .button-primary[data-lg-btn-dragging="1"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    inset 0 0 0 1px rgba(147, 197, 253, 0.46),
+    0 16px 34px -6px rgba(37, 99, 235, 0.60) !important;
+}
+
+@media (max-width: 720px) {
+  .mcp-nav-pill[data-liquid-glass="segmented"] {
+    height: 40px;
+    padding: 3px;
+    gap: 1px;
+  }
+
+  .mcp-nav-pill[data-liquid-glass="segmented"] > a {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 12.5px;
+  }
+
+  .mcp-lg-seg[data-liquid-glass="segmented"] > button,
+  .mcp-lg-seg.is-cat-filter > button,
+  .mcp-lg-seg.is-mode-seg > button {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 430px) {
+  .mcp-lg-seg[data-liquid-glass="segmented"] {
+    gap: 1px;
+    padding: 3px;
+  }
+  .mcp-lg-seg[data-liquid-glass="segmented"] > button {
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+}
+
+/* R38 Canonical Standalone Track Rules (Main / AI Search / Share Detail) */
+#aibuy-lg-portal {
+  position: fixed !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  z-index: 99999 !important;
+}
+.main-nav[data-aibuy-lg="1"],
+#ab-sh-nav-pill[data-aibuy-lg="1"],
+#ab-sh-peer-seg[data-aibuy-lg="1"],
+[data-liquid-glass="segmented"][data-aibuy-lg="1"] {
+  position: relative !important;
+  overflow: visible !important;
+}
+.main-nav[data-aibuy-lg="1"] > :is(a, button),
+#ab-sh-nav-pill[data-aibuy-lg="1"] > :is(a, button),
+#ab-sh-peer-seg[data-aibuy-lg="1"] > :is(a, button),
+[data-liquid-glass="segmented"][data-aibuy-lg="1"] > :is(a, button) {
+  position: relative !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+.main-nav[data-aibuy-lg="1"] > .aibuy-lg-select,
+#ab-sh-nav-pill[data-aibuy-lg="1"] > .aibuy-lg-select,
+#ab-sh-peer-seg[data-aibuy-lg="1"] > .aibuy-lg-select,
+[data-liquid-glass="segmented"][data-aibuy-lg="1"] > .aibuy-lg-select {
+  z-index: 1 !important;
+}
+
+
+/* === R113: Standalone 2D Elastic Capsules, Concentric Light-Mode Centering & Mirror Seam Alignment === */
+html:not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) [data-lg-btn-active="1"]:not(.is-rolling-ball) {
+  transform-origin: center center !important;
+  will-change: translate, scale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html:not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) [data-lg-btn-active="1"]:not(.is-rolling-ball):hover,
+html:not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) [data-lg-btn-active="1"]:not(.is-rolling-ball):active {
+  transform: none !important;
+}
+
+html:not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) [data-lg-btn-dragging="1"]:not(.is-rolling-ball) {
+  cursor: grabbing !important;
+  z-index: 40 !important;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(255, 255, 255, 0.72), 0 18px 40px -10px rgba(7, 16, 37, 0.30) !important;
+}
+
+html[data-theme="dark"]:not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) [data-lg-btn-dragging="1"]:not(.is-rolling-ball) {
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(144, 173, 234, 0.30), 0 20px 44px -10px rgba(0, 0, 0, 0.66) !important;
+}
+
+html:not([data-theme="dark"]):not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) .aibuy-lg-select {
+  background: rgba(37, 99, 235, 0.105) !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.19), 0 0 6px -1px rgba(15, 23, 42, 0.05) !important;
+}
+
+html:not(#_s1):not(#_s2):not(#_s3):not(#_s4):not(#_s5):not(#_s6):not(#_s7):not(#_s8):not(#_s9):not(#_s10):not(#_s11):not(#_s12):not(#_s13):not(#_s14) .aibuy-lg-mirror > [data-lg-copy="1"]::after {
+  inset: 1.75px 2px !important;
+}
