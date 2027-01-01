@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2027 Claude Code / Codex / Cursor 真实成本与订阅回本计算器 · AIBuy</title>
+  <meta name="description" content="对比官方 API、中转倍率 API 与 ChatGPT Plus/Pro、Claude Pro/Max、Cursor、Gemini 每日实时去噪底价，一键算出最省钱方案。" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./">
+        <span>🧮 AI Coding 成本回本计算器</span>
+        <span class="brand-badge">每日同步行情</span>
+      </a>
+      <nav class="nav-links" aria-label="导航">
+        <a class="pill-link" href="https://aibuy.top/deals" target="_blank" rel="noopener">完整比价库</a>
+        <a class="pill-link" href="https://aibuy.top/guides/03-claude-max-api-break-even.html" target="_blank" rel="noopener">回本攻略</a>
+        <a class="pill-link" href="https://github.com/LaoSun0720/Claude-Code-Codex-Cursor-Cost-Calculator" target="_blank" rel="noopener">GitHub</a>
+        <button class="pill-btn" id="themeBtn" type="button" aria-label="切换亮暗主题">🌓</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Claude Code / Codex / Cursor 真实成本与回本计算器</h1>
+      <p>输入你每天的 Token 用量与中转倍率，实时对照 <strong>官方 API</strong>、<strong>中转站 API</strong> 以及每日自动同步的 <strong>aibuy.top 订阅去噪底价</strong>。</p>
+      <div id="syncBadge" class="notice">正在加载每日行情…</div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <label class="field">参考模型定价
+          <select id="modelSelect">
+            <option value="claude-sonnet-4.6" selected>Claude Sonnet 4.6 ($3 / $15 / 缓存$0.3)</option>
+            <option value="claude-opus-4.6">Claude Opus 4.6 ($15 / $75 / 缓存$1.5)</option>
+            <option value="gpt-5.2-codex">GPT-5.2 / Codex ($1.75 / $14 / 缓存$0.175)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro ($1.25 / $10 / 缓存$0.125)</option>
+          </select>
+        </label>
+        <label class="field">日均输入 Token（百万 / M）
+          <input id="inM" type="number" min="0.1" step="0.1" value="2.0" />
+        </label>
+        <label class="field">日均输出 Token（百万 / M）
+          <input id="outM" type="number" min="0.05" step="0.05" value="0.3" />
+        </label>
+        <label class="field">Prompt 缓存命中率（0% – 95%）
+          <input id="cachePct" type="number" min="0" max="95" step="5" value="60" />
+        </label>
+        <label class="field">每月工作天数
+          <input id="days" type="number" min="1" max="31" step="1" value="22" />
+        </label>
+        <label class="field">中转站倍率（0.05 – 2.0）
+          <input id="relayMult" type="number" min="0.05" max="2.0" step="0.05" value="0.3" />
+        </label>
+        <label class="field">中转汇率（¥ / $1）
+          <input id="relayFx" type="number" min="1" max="10" step="0.1" value="7.2" />
+        </label>
+        <label class="field">官方美元汇率（¥ / $1）
+          <input id="fxRate" type="number" min="6" max="8" step="0.05" value="7.2" />
+        </label>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="label">官方 API 月估</div>
+        <div class="val" id="kpiOfficial">¥0</div>
+        <div class="sub" id="kpiUsd">$0 / 月</div>
+      </div>
+      <div class="kpi">
+        <div class="label">中转 API 月估</div>
+        <div class="val" id="kpiRelay">¥0</div>
+        <div class="sub" id="kpiRelaySub">含倍率与汇率折算</div>
+      </div>
+      <div class="kpi winner">
+        <div class="label">最省参考方案</div>
+        <div class="val" id="kpiBest">—</div>
+        <div class="sub" id="kpiBestSub">仅供参考，请核验中转虚标倍率</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 12px;font-size:17px;">月度成本可视化对比</h2>
+      <div id="bars"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin:0 0 8px;font-size:17px;">实时订阅底价参考（每日自动同步自 aibuy.top）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>订阅项</th><th>匹配规格</th><th>去噪底价</th><th>市场中位价</th><th>在售报价</th><th>入口</th></tr>
+          </thead>
+          <tbody id="priceRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>MIT 开源 · 谨防中转站暗乘倍率虚标（可用 <a href="https://github.com/LaoSun0720/Sub2API-NewAPI-Relay-Benchmark-CN" target="_blank" rel="noopener">Relay Benchmark</a> 自测）。</div>
+      <div>配套生态：<a href="https://aibuy.top" target="_blank" rel="noopener">AIBuy 全网比价</a> · <a href="https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/" target="_blank" rel="noopener">离线 2FA 工具</a> · <a href="https://aibuy.top/risk" target="_blank" rel="noopener">交易防骗核验</a></div>
+    </footer>
+  </main>
+  <script src="./calc.js"></script>
+</body>
+</html>

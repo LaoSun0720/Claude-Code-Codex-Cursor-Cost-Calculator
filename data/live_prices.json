@@ -1,0 +1,106 @@
+{
+  "updatedAt": "2027-01-02 00:16 CST",
+  "source": "https://aibuy.top/deals",
+  "items": [
+    {
+      "key": "claude_pro",
+      "label": "Claude Pro",
+      "specName": "Claude Pro 代充",
+      "category": "Claude",
+      "minCny": 128.0,
+      "medianCny": 156.88,
+      "availableCount": 31,
+      "url": "https://aibuy.top/share/price/4d4cade2e889e33c27b50faa"
+    },
+    {
+      "key": "claude_max_5x",
+      "label": "Claude Max 5x",
+      "specName": "Claude Max 5x 成品号",
+      "category": "Claude",
+      "minCny": 490.0,
+      "medianCny": 1300.0,
+      "availableCount": 17,
+      "url": "https://aibuy.top/share/price/d2ff3c4d5cf94a251f2885ea"
+    },
+    {
+      "key": "claude_max_20x",
+      "label": "Claude Max 20x",
+      "specName": "Claude Max 20x 速刷号",
+      "category": "Claude",
+      "minCny": 1280.0,
+      "medianCny": 1280.0,
+      "availableCount": 1,
+      "url": "https://aibuy.top/share/price/01fb7ae86282171e2f6bcc17"
+    },
+    {
+      "key": "gpt_plus_topup",
+      "label": "GPT Plus 正价代充",
+      "specName": "GPT Plus 卡充代充",
+      "category": "ChatGPT",
+      "minCny": 88.0,
+      "medianCny": 118.0,
+      "availableCount": 178,
+      "url": "https://aibuy.top/share/price/a506f5d086688c1318361622"
+    },
+    {
+      "key": "gpt_plus_acct",
+      "label": "GPT Plus 满月成品号",
+      "specName": "GPT Plus 满月成品号",
+      "category": "ChatGPT",
+      "minCny": 55.12,
+      "medianCny": 78.0,
+      "availableCount": 107,
+      "url": "https://aibuy.top/share/price/1896796d682e7c51643cf654"
+    },
+    {
+      "key": "gpt_pro_100",
+      "label": "GPT Pro 100 代充",
+      "specName": "GPT Pro 100 代充",
+      "category": "ChatGPT",
+      "minCny": 573.0,
+      "medianCny": 650.0,
+      "availableCount": 207,
+      "url": "https://aibuy.top/share/price/f8fc3f137ffcb56081d21d55"
+    },
+    {
+      "key": "gpt_pro_200",
+      "label": "GPT Pro 200 代充",
+      "specName": "GPT Pro 200 代充",
+      "category": "ChatGPT",
+      "minCny": 949.89,
+      "medianCny": 1090.0,
+      "availableCount": 178,
+      "url": "https://aibuy.top/share/price/5eb64a941e71f09cffe62f8a"
+    },
+    {
+      "key": "cursor_pro",
+      "label": "Cursor Pro",
+      "specName": "Cursor Pro 成品号",
+      "category": "Cursor",
+      "minCny": 80.0,
+      "medianCny": 80.0,
+      "availableCount": 1,
+      "url": "https://aibuy.top/share/price/fd09908b75833d1409be811f"
+    },
+    {
+      "key": "gemini_pro",
+      "label": "Gemini Pro 代充",
+      "specName": "Gemini Pro 代充",
+      "category": "Gemini",
+      "minCny": 48.0,
+      "medianCny": 130.0,
+      "availableCount": 71,
+      "url": "https://aibuy.top/share/price/fc897b98ac9928181f91bb03"
+    },
+    {
+      "key": "gemini_ultra_5x",
+      "label": "Gemini Ultra 5x",
+      "specName": "Gemini Ultra 5x 代充",
+      "category": "Gemini",
+      "minCny": 475.0,
+      "medianCny": 678.4,
+      "availableCount": 62,
+      "url": "https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a"
+    }
+  ]
+}
