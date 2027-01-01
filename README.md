@@ -1,11 +1,20 @@
-# CostLab · AI 编程成本与中转倍率反推 — from AIBuy
+# CostLab · AI Coding Cost & Relay Multiplier Workbench — from AIBuy
 
-> **在线交互工作台：** [https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/](https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/)
+> **Live Web Workbench / 在线工作台:** [https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/](https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/)
 
-**CostLab**（`from AIBuy`）**v1.2.0** 开源全视口双栏工作台，支持两大模式：
+**CostLab (`v1.3.0`, MIT)** is a free, zero-signup, local-first web workbench and zero-dependency Python CLI for comparing monthly AI coding costs across **18 verified 2026–2027 models** (Claude Opus/Sonnet 4.6, Haiku 4.5, GPT-5.4 / 5.4 mini, GPT-5.3 Codex, Gemini 3.1 Pro / 3 Flash, DeepSeek V3.2, Grok 4, Qwen3 Coder, Kimi K2.5, GLM-4.7, MiniMax M2). Estimate official API costs with prompt-cache hits, compare against third-party relay multipliers and daily-synced subscription prices, or audit billing logs to uncover inflated effective multipliers.
 
-- **订阅 vs API**：内置 `轻度 / 日常编程 / 重度 Claude Code / 高并发 Agent` 四档预设，覆盖 `Claude Sonnet 4.6`、`Claude Opus 4.6`、`GPT-5.2 / Codex`、`Gemini 2.5 Pro`、`DeepSeek R1/V3` 可编辑费率与缓存命中率，实时对比官方 API、中转倍率与每日同步的 `aibuy.top` 订阅底价。
+**CostLab**（`from AIBuy`）**v1.3.0** 开源全视口双栏工作台（零原生 `<select>`、毛玻璃模型选择器、动态光谱条与滚动数字），支持两大模式：
+
+- **订阅 vs API**：内置 `轻度 / 日常编程 / 重度 Claude Code / 高并发 Agent` 四档预设，覆盖 **18 款最新 2026–2027 模型** 官方费率与缓存命中率，实时对比官方 API、中转倍率与每日同步的 `aibuy.top` 13 项订阅底价。
 - **倍率反推**：输入单条请求日志的 `Input / Output / Cache Read Tokens`、标称倍率与实际扣费（支持 `USD / CNY`），一键反推**实际有效倍率**、相对标称溢价 % 与月度多花差额，快速识破 `billing_units` 偷倍率。
+
+<table>
+  <tr>
+    <td width="50%" align="center"><b>Light Mode · Model Picker</b><br/><img src="./docs/screenshots/costlab-light.png" alt="CostLab Light Mode with Frosted-Glass Model Picker" width="100%"/></td>
+    <td width="50%" align="center"><b>Dark Mode · GPT-5.4 Selected</b><br/><img src="./docs/screenshots/costlab-dark.png" alt="CostLab Dark Mode with GPT-5.4 Selected" width="100%"/></td>
+  </tr>
+</table>
 
 ## 今日订阅参考底价（每 12 小时自动同步）
 
@@ -41,5 +50,6 @@ python3 -m unittest test_calc.py
 - [aibuy.top/deals](https://aibuy.top/deals)（完整 145+ 规格去噪比价） ｜ [03 号回本攻略](https://aibuy.top/guides/03-claude-max-api-break-even.html) ｜ [防骗黑名单](https://aibuy.top/risk)
 - [Sub2API-NewAPI-Relay-Benchmark-CN](https://github.com/LaoSun0720/Sub2API-NewAPI-Relay-Benchmark-CN)（检测中转站 Claude `billing_units` 1.7× 虚标偷倍率）
 - [KeyMint · 离线 2FA 与卡密工作台](https://laosun0720.github.io/Local-2FA-TOTP-Vault-CN/)
+- [ConfigDeck · AI CLI 配置与中转切换台](https://laosun0720.github.io/AI-CLI-Config-Studio/)
 
 MIT License © 2027 CostLab · from AIBuy
