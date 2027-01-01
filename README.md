@@ -6,7 +6,7 @@
 
 ## 今日订阅参考底价（每 12 小时自动同步）
 
-
+<!-- LIVE_PRICES_START -->
 > 同步时间：`2027-01-02 00:16 CST`（来源：[aibuy.top/deals](https://aibuy.top/deals)）
 
 | 订阅项 | 匹配规格 | 今日去噪底价 | 市场中位价 | 在售 | 核验 |
@@ -21,7 +21,7 @@
 | Cursor Pro | Cursor Pro 成品号 | **¥80.00** | ¥80.00 | 1 | [比价 ↗](https://aibuy.top/share/price/fd09908b75833d1409be811f) |
 | Gemini Pro 代充 | Gemini Pro 代充 | **¥48.00** | ¥130.00 | 71 | [比价 ↗](https://aibuy.top/share/price/fc897b98ac9928181f91bb03) |
 | Gemini Ultra 5x | Gemini Ultra 5x 代充 | **¥475.00** | ¥678.40 | 62 | [比价 ↗](https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a) |
-
+<!-- LIVE_PRICES_END -->
 
 ## CLI 用法
 
