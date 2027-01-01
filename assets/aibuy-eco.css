@@ -560,6 +560,10 @@ html.aibuy-multi-theme::view-transition-new(root),
 }
 
 /* Compact Inline Liquid Glass Tracks */
+.mcp-lg-seg {
+  align-self: flex-start;
+}
+
 .mcp-lg-seg.is-compact {
   padding: 3px;
   gap: 1px;
@@ -711,6 +715,17 @@ html.aibuy-multi-theme::view-transition-new(root),
 
 .eco-select {
   cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+}
+
+:root[data-theme="dark"] .eco-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 .eco-textarea {
