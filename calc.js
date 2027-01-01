@@ -1,5 +1,5 @@
-/* CostLab · from AIBuy (v1.3.0)
- * - 18 verified 2026-2027 models (Claude 4.6, GPT-5.4/5.3 Codex, Gemini 3.1 Pro, DeepSeek V3.2, Grok 4, Qwen3 Coder, Kimi K2.5, GLM-4.7, MiniMax M2)
+/* CostLab · from AIBuy (v1.4.0)
+ * - 24 verified January 2027 models (Claude 5.6 / Fable 5.2, GPT-6.3 / 6.2 Sol, Gemini 4, DeepSeek V4, Grok 5, Qwen4 Max, GLM-5.3, Kimi K3.1 Pro, MiniMax M4)
  * - Custom portal-mounted frosted-glass Model Picker (zero native <select>)
  * - Blur-slide rolling digits (AIBuyEco.rollText) & gradient spectrum bars
  */
@@ -13,29 +13,35 @@
   var PROVIDERS = ["全部", "Anthropic", "OpenAI", "Google", "DeepSeek", "xAI", "国产"];
 
   var MODEL_LIST = [
-    { key: "claude-opus-4.6",   name: "Claude Opus 4.6",   provider: "Anthropic", icon: "claude",   ctx: "1M",   tag: "旗舰",     in: 5.00, out: 25.00, cache: 0.50,  cats: ["Claude"], desc: "最强复杂推理与长程 Agent" },
-    { key: "claude-sonnet-4.6", name: "Claude Sonnet 4.6", provider: "Anthropic", icon: "claude",   ctx: "1M",   tag: "编程主力", in: 3.00, out: 15.00, cache: 0.30,  cats: ["Claude", "Cursor", "Kiro"], desc: "Claude Code 日常黄金平衡点" },
-    { key: "claude-haiku-4.5",  name: "Claude Haiku 4.5",  provider: "Anthropic", icon: "claude",   ctx: "200K", tag: "极速",     in: 1.00, out: 5.00,  cache: 0.10,  cats: ["Claude"], desc: "高吞吐轻量工具调用" },
+    { key: "claude-fable-5.2",      name: "Claude Fable 5.2",      provider: "Anthropic", icon: "claude",   ctx: "1M",   tag: "旗舰",     in: 8.00, out: 40.00, cache: 0.20,  cats: ["Claude", "Cursor", "Kiro"], desc: "顶级复杂推理与超长程 Agent" },
+    { key: "claude-opus-5.6",       name: "Claude Opus 5.6",       provider: "Anthropic", icon: "claude",   ctx: "1M",   tag: "重度编程", in: 4.00, out: 20.00, cache: 0.20,  cats: ["Claude", "Cursor", "Kiro"], desc: "旗舰代码与长程重构主力" },
+    { key: "claude-sonnet-5.6",     name: "Claude Sonnet 5.6",     provider: "Anthropic", icon: "claude",   ctx: "1M",   tag: "编程主力", in: 2.00, out: 10.00, cache: 0.10,  cats: ["Claude", "Cursor", "Kiro"], desc: "Claude Code 日常黄金平衡点" },
+    { key: "claude-haiku-5.5",      name: "Claude Haiku 5.5",      provider: "Anthropic", icon: "claude",   ctx: "200K", tag: "极速",     in: 0.10, out: 0.50,  cache: 0.01,  cats: ["Claude", "Cursor", "Kiro"], desc: "超低价高吞吐轻量调用" },
 
-    { key: "gpt-5.4",           name: "GPT-5.4",           provider: "OpenAI",    icon: "openai",   ctx: "1M",   tag: "旗舰",     in: 2.50, out: 15.00, cache: 0.25,  cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "OpenAI 最新综合旗舰" },
-    { key: "gpt-5.4-mini",      name: "GPT-5.4 mini",      provider: "OpenAI",    icon: "openai",   ctx: "400K", tag: "轻量",     in: 0.75, out: 4.50,  cache: 0.075, cats: ["ChatGPT"], desc: "高性价比日常问答与子任务" },
-    { key: "gpt-5.3-codex",     name: "GPT-5.3 Codex",     provider: "OpenAI",    icon: "openai",   ctx: "400K", tag: "编程",     in: 1.75, out: 14.00, cache: 0.175, cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "Codex CLI 专属编码优化" },
-    { key: "gpt-5.2-codex",     name: "GPT-5.2",           provider: "OpenAI",    icon: "openai",   ctx: "400K", tag: "通用",     in: 1.75, out: 14.00, cache: 0.175, cats: ["ChatGPT"], desc: "稳定生产级多场景模型" },
-    { key: "o4-mini",           name: "o4-mini",           provider: "OpenAI",    icon: "openai",   ctx: "200K", tag: "推理",     in: 1.10, out: 4.40,  cache: 0.275, cats: ["ChatGPT"], desc: "快速数学与代码推理" },
+    { key: "gpt-6.3-astra",         name: "GPT-6.3 Astra",         provider: "OpenAI",    icon: "openai",   ctx: "1M",   tag: "旗舰",     in: 8.00, out: 40.00, cache: 0.40,  cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "OpenAI 最高规格深度推理旗舰" },
+    { key: "gpt-6.2-sol",           name: "GPT-6.2 Sol",           provider: "OpenAI",    icon: "openai",   ctx: "1M",   tag: "主力",     in: 2.00, out: 10.00, cache: 0.10,  cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "全能旗舰与 Codex 主力档" },
+    { key: "gpt-6.1-terra",         name: "GPT-6.1 Terra",         provider: "OpenAI",    icon: "openai",   ctx: "1M",   tag: "均衡",     in: 1.00, out: 5.00,  cache: 0.05,  cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "高性价比通用与日常编程" },
+    { key: "gpt-6-luna",            name: "GPT-6 Luna",            provider: "OpenAI",    icon: "openai",   ctx: "1M",   tag: "极速",     in: 0.10, out: 0.50,  cache: 0.01,  cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "超低成本高频子任务" },
+    { key: "gpt-5.6-sol",           name: "GPT-5.6 Sol",           provider: "OpenAI",    icon: "openai",   ctx: "1M",   tag: "经典",     in: 5.00, out: 30.00, cache: 0.50,  cats: ["ChatGPT", "Cursor", "GitHub Copilot"], desc: "生产级存量高频对接模型" },
 
-    { key: "gemini-3.1-pro",    name: "Gemini 3.1 Pro",    provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "旗舰",     in: 2.00, out: 12.00, cache: 0.20,  cats: ["Gemini", "Cursor"], desc: "多模态与长上下文主力" },
-    { key: "gemini-3-flash",    name: "Gemini 3 Flash",    provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "极速",     in: 0.50, out: 3.00,  cache: 0.05,  cats: ["Gemini"], desc: "超低成本高频长文档" },
-    { key: "gemini-2.5-pro",    name: "Gemini 2.5 Pro",    provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "经典",     in: 1.25, out: 10.00, cache: 0.125, cats: ["Gemini"], desc: "经典稳健长文本档位" },
+    { key: "gemini-4-carbon",       name: "Gemini 4 Carbon",       provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "旗舰",     in: 4.00, out: 20.00, cache: 0.20,  cats: ["Gemini", "Cursor"], desc: "谷歌最强代码与复杂推理旗舰" },
+    { key: "gemini-4-neon",         name: "Gemini 4 Neon",         provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "主力",     in: 3.00, out: 15.00, cache: 0.15,  cats: ["Gemini", "Cursor"], desc: "前沿规划与多模态全能主力" },
+    { key: "gemini-4-helium",       name: "Gemini 4 Helium",       provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "均衡",     in: 1.50, out: 7.50,  cache: 0.075, cats: ["Gemini", "Cursor"], desc: "高速日常开发主力" },
+    { key: "gemini-3.8-flash",      name: "Gemini 3.8 Flash",      provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "极速",     in: 1.50, out: 7.50,  cache: 0.075, cats: ["Gemini", "Cursor"], desc: "低延迟标准主力档" },
+    { key: "gemini-3.5-flash-lite", name: "Gemini 3.5 Flash-Lite", provider: "Google",    icon: "gemini",   ctx: "1M",   tag: "轻量",     in: 0.30, out: 2.50,  cache: 0.03,  cats: ["Gemini", "Cursor"], desc: "极低单价大批量处理" },
 
-    { key: "deepseek-v3.2",     name: "DeepSeek V3.2",     provider: "DeepSeek",  icon: "deepseek", ctx: "128K", tag: "高性价比", in: 0.27, out: 0.42,  cache: 0.07,  cats: [], desc: "开源标杆极低单价" },
+    { key: "deepseek-v4-pro",       name: "DeepSeek V4 Pro",       provider: "DeepSeek",  icon: "deepseek", ctx: "256K", tag: "旗舰",     in: 1.32, out: 3.48,  cache: 0.03,  cats: [], desc: "深度推理与工程代码主力" },
+    { key: "deepseek-v4.1-flash",   name: "DeepSeek V4.1 Flash",   provider: "DeepSeek",  icon: "deepseek", ctx: "256K", tag: "高性价比", in: 0.14, out: 0.28,  cache: 0.003, cats: [], desc: "开源极速低价 MoE 标杆" },
 
-    { key: "grok-4",            name: "Grok 4",            provider: "xAI",       icon: "grok",     ctx: "256K", tag: "旗舰",     in: 3.00, out: 15.00, cache: 0.75,  cats: ["Grok"], desc: "xAI 最新旗舰推理" },
-    { key: "grok-code-fast",    name: "Grok Code Fast",    provider: "xAI",       icon: "grok",     ctx: "256K", tag: "编程",     in: 0.20, out: 1.50,  cache: 0.02,  cats: ["Grok"], desc: "极速低价代码补全与编辑" },
+    { key: "grok-5",                name: "Grok 5",                provider: "xAI",       icon: "grok",     ctx: "1M",   tag: "旗舰",     in: 2.00, out: 6.00,  cache: 0.20,  cats: ["Grok"], desc: "xAI 最新旗舰推理" },
+    { key: "grok-4.7",              name: "Grok 4.7",              provider: "xAI",       icon: "grok",     ctx: "1M",   tag: "推理",     in: 2.20, out: 6.60,  cache: 0.55,  cats: ["Grok"], desc: "复杂工具调用与代码分析" },
+    { key: "grok-4.2",              name: "Grok 4.2",              provider: "xAI",       icon: "grok",     ctx: "1M",   tag: "均衡",     in: 1.25, out: 2.50,  cache: 0.20,  cats: ["Grok"], desc: "低输出价长上下文档位" },
 
-    { key: "qwen3-coder",       name: "Qwen3 Coder",       provider: "国产",      icon: "qwen",     ctx: "256K", tag: "阿里",     in: 0.30, out: 1.20,  cache: 0.06,  cats: [], desc: "开源编码 480B MoE 强力档" },
-    { key: "kimi-k2.5",         name: "Kimi K2.5",         provider: "国产",      icon: "kimi",     ctx: "256K", tag: "月之暗面", in: 0.60, out: 3.00,  cache: 0.10,  cats: [], desc: "Agent 工具调用与中文长文" },
-    { key: "glm-4.7",           name: "GLM-4.7",           provider: "国产",      icon: "glm",      ctx: "200K", tag: "智谱",     in: 0.60, out: 2.20,  cache: 0.11,  cats: [], desc: "编码套餐与 API 双热门" },
-    { key: "minimax-m2",        name: "MiniMax M2",        provider: "国产",      icon: "minimax",  ctx: "200K", tag: "轻量",     in: 0.30, out: 1.20,  cache: 0.06,  cats: [], desc: "低延迟中文对话与代码" }
+    { key: "qwen4-max",             name: "Qwen4 Max",             provider: "国产",      icon: "qwen",     ctx: "1M",   tag: "阿里",     in: 1.50, out: 4.50,  cache: 0.075, cats: [], desc: "阿里最新多模态深度思考旗舰" },
+    { key: "qwen-3.5-plus",         name: "Qwen 3.5 Plus",         provider: "国产",      icon: "qwen",     ctx: "1M",   tag: "阿里",     in: 0.40, out: 2.40,  cache: 0.04,  cats: [], desc: "高性价比编程与长文主力" },
+    { key: "glm-5.3",               name: "GLM-5.3",               provider: "国产",      icon: "glm",      ctx: "256K", tag: "智谱",     in: 1.40, out: 4.40,  cache: 0.20,  cats: [], desc: "智谱最新旗舰编码与 Agent" },
+    { key: "kimi-k3.1-pro",         name: "Kimi K3.1 Pro",         provider: "国产",      icon: "kimi",     ctx: "256K", tag: "月之暗面", in: 2.00, out: 10.00, cache: 0.20,  cats: [], desc: "月之暗面长程 Agent 旗舰" },
+    { key: "minimax-m4",            name: "MiniMax M4",            provider: "国产",      icon: "minimax",  ctx: "512K", tag: "MiniMax",  in: 0.80, out: 3.10,  cache: 0.08,  cats: [], desc: "MiniMax 最新多模态与代码旗舰" }
   ];
 
   var MODELS = {};
@@ -50,8 +56,8 @@
 
   var state = {
     mode: "calc",
-    calcModel: "claude-sonnet-4.6",
-    revModel: "claude-sonnet-4.6",
+    calcModel: "claude-sonnet-5.6",
+    revModel: "claude-sonnet-5.6",
     revCur: "USD",
     liveData: { updatedAt: "", items: [] },
     lastReport: ""
@@ -199,7 +205,7 @@
         '<div class="ab-mp-pop-head">' +
           '<div class="ab-mp-search-wrap">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>' +
-            '<input type="search" class="ab-mp-search" placeholder="搜索模型名、厂商或用途（如 5.4 / Codex / DeepSeek）" />' +
+            '<input type="search" class="ab-mp-search" placeholder="搜索 24 款模型（Claude 5.6 / GPT-6.2 / DeepSeek）" />' +
           '</div>' +
           '<div class="ab-mp-providers">' +
             PROVIDERS.map(function (p) {
@@ -308,7 +314,7 @@
   }
 
   function applyModelRates(key) {
-    var m = MODELS[key] || MODELS["claude-sonnet-4.6"];
+    var m = MODELS[key] || MODELS["claude-sonnet-5.6"];
     $("rateIn").value = String(m.in);
     $("rateOut").value = String(m.out);
     $("rateCache").value = String(m.cache);
@@ -369,7 +375,7 @@
   }
 
   function renderCalc() {
-    var m = MODELS[state.calcModel] || MODELS["claude-sonnet-4.6"];
+    var m = MODELS[state.calcModel] || MODELS["claude-sonnet-5.6"];
     var rIn = Math.max(0, num("rateIn", m.in));
     var rOut = Math.max(0, num("rateOut", m.out));
     var rCache = Math.max(0, num("rateCache", m.cache));
@@ -460,7 +466,7 @@
   }
 
   function renderReverse() {
-    var m = MODELS[state.revModel] || MODELS["claude-sonnet-4.6"];
+    var m = MODELS[state.revModel] || MODELS["claude-sonnet-5.6"];
     var inTok = Math.max(0, num("revInTok", 0));
     var outTok = Math.max(0, num("revOutTok", 0));
     var cacheTok = Math.max(0, num("revCacheTok", 0));
@@ -625,29 +631,29 @@
       if (!btn) return;
       var kind = btn.getAttribute("data-sample");
       $("revSamples").querySelectorAll(".token-chip").forEach(function (c) { c.classList.toggle("is-active", c === btn); });
-      state.revModel = "claude-sonnet-4.6";
+      state.revModel = "claude-sonnet-5.6";
       if (revPicker) revPicker.setValue(state.revModel);
       $("revInTok").value = "12000";
       $("revOutTok").value = "2500";
       $("revCacheTok").value = "40000";
       $("revFx").value = "7.2";
-      // Official = (12000*3 + 2500*15 + 40000*0.3)/1e6 = 0.0855 USD
+      // Official = (12000*2 + 2500*10 + 40000*0.10)/1e6 = 0.053 USD
       if (kind === "honest") {
         state.revCur = "USD";
         $("revClaimMult").value = "1.00";
-        $("revCharge").value = "0.0855";
+        $("revCharge").value = "0.0530";
         eco.setSegActive($("segRevCur"), document.querySelector('#segRevCur > button[data-cur="USD"]'));
         eco.toast("已填入 1.00× 诚实样例");
       } else if (kind === "fxtrick") {
         state.revCur = "CNY";
         $("revClaimMult").value = "1.00";
-        $("revCharge").value = "1.4774";
+        $("revCharge").value = "0.9158";
         eco.setSegActive($("segRevCur"), document.querySelector('#segRevCur > button[data-cur="CNY"]'));
         eco.toast("已填入 2.40× 汇率暗箱样例");
       } else {
         state.revCur = "USD";
         $("revClaimMult").value = "1.00";
-        $("revCharge").value = "0.1471";
+        $("revCharge").value = "0.0912";
         eco.setSegActive($("segRevCur"), document.querySelector('#segRevCur > button[data-cur="USD"]'));
         eco.toast("已填入 1.72× 虚标样例");
       }

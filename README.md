@@ -2,17 +2,17 @@
 
 > **Live Web Workbench / 在线工作台:** [https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/](https://laosun0720.github.io/Claude-Code-Codex-Cursor-Cost-Calculator/)
 
-**CostLab (`v1.3.0`, MIT)** is a free, zero-signup, local-first web workbench and zero-dependency Python CLI for comparing monthly AI coding costs across **18 verified 2026–2027 models** (Claude Opus/Sonnet 4.6, Haiku 4.5, GPT-5.4 / 5.4 mini, GPT-5.3 Codex, Gemini 3.1 Pro / 3 Flash, DeepSeek V3.2, Grok 4, Qwen3 Coder, Kimi K2.5, GLM-4.7, MiniMax M2). Estimate official API costs with prompt-cache hits, compare against third-party relay multipliers and daily-synced subscription prices, or audit billing logs to uncover inflated effective multipliers.
+**CostLab (`v1.4.0`, MIT)** is a free, zero-signup, local-first web workbench and zero-dependency Python CLI for comparing monthly AI coding costs across **24 verified January 2027 models** (Claude Fable 5.2 / Opus 5.6 / Sonnet 5.6 / Haiku 5.5, GPT-6.3 Astra / 6.2 Sol / 6.1 Terra / 6 Luna / 5.6 Sol, Gemini 4 Carbon / Neon / Helium / 3.8 Flash / 3.5 Flash-Lite, DeepSeek V4 Pro / V4.1 Flash, Grok 5 / 4.7 / 4.2, Qwen4 Max / 3.5 Plus, GLM-5.3, Kimi K3.1 Pro, MiniMax M4). Estimate official API costs with prompt-cache hits, compare against third-party relay multipliers and daily-synced subscription prices, or audit billing logs to uncover inflated effective multipliers.
 
-**CostLab**（`from AIBuy`）**v1.3.0** 开源全视口双栏工作台（零原生 `<select>`、毛玻璃模型选择器、动态光谱条与滚动数字），支持两大模式：
+**CostLab**（`from AIBuy`）**v1.4.0** 开源全视口双栏工作台（零原生 `<select>`、毛玻璃模型选择器、动态光谱条与滚动数字），支持两大模式：
 
-- **订阅 vs API**：内置 `轻度 / 日常编程 / 重度 Claude Code / 高并发 Agent` 四档预设，覆盖 **18 款最新 2026–2027 模型** 官方费率与缓存命中率，实时对比官方 API、中转倍率与每日同步的 `aibuy.top` 13 项订阅底价。
+- **订阅 vs API**：内置 `轻度 / 日常编程 / 重度 Claude Code / 高并发 Agent` 四档预设，覆盖 **24 款 2027 年 1 月最新模型** 官方费率与缓存命中率，实时对比官方 API、中转倍率与每日同步的 `aibuy.top` 13 项订阅底价。
 - **倍率反推**：输入单条请求日志的 `Input / Output / Cache Read Tokens`、标称倍率与实际扣费（支持 `USD / CNY`），一键反推**实际有效倍率**、相对标称溢价 % 与月度多花差额，快速识破 `billing_units` 偷倍率。
 
 <table>
   <tr>
     <td width="50%" align="center"><b>Light Mode · Model Picker</b><br/><img src="./docs/screenshots/costlab-light.png" alt="CostLab Light Mode with Frosted-Glass Model Picker" width="100%"/></td>
-    <td width="50%" align="center"><b>Dark Mode · GPT-5.4 Selected</b><br/><img src="./docs/screenshots/costlab-dark.png" alt="CostLab Dark Mode with GPT-5.4 Selected" width="100%"/></td>
+    <td width="50%" align="center"><b>Dark Mode · GPT-6.2 Sol Selected</b><br/><img src="./docs/screenshots/costlab-dark.png" alt="CostLab Dark Mode with GPT-6.2 Sol Selected" width="100%"/></td>
   </tr>
 </table>
 
@@ -41,7 +41,7 @@
 ## CLI 用法
 
 ```bash
-python3 cost_calc.py --model claude-sonnet-4.6 --in-m 2.0 --out-m 0.3 --cache 0.6 --relay-mult 0.3
+python3 cost_calc.py --model claude-sonnet-5.6 --in-m 2.0 --out-m 0.3 --cache 0.6 --relay-mult 0.3
 python3 -m unittest test_calc.py
 ```
 
