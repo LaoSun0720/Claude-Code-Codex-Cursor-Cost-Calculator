@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 00:16 CST",
+  "updatedAt": "2027-01-02 12:15 CST",
   "source": "https://aibuy.top/deals",
   "items": [
     {
@@ -8,8 +8,8 @@
       "specName": "Claude Pro 代充",
       "category": "Claude",
       "minCny": 128.0,
-      "medianCny": 156.88,
-      "availableCount": 31,
+      "medianCny": 162.72,
+      "availableCount": 32,
       "url": "https://aibuy.top/share/price/4d4cade2e889e33c27b50faa"
     },
     {
@@ -19,7 +19,7 @@
       "category": "Claude",
       "minCny": 490.0,
       "medianCny": 1300.0,
-      "availableCount": 17,
+      "availableCount": 16,
       "url": "https://aibuy.top/share/price/d2ff3c4d5cf94a251f2885ea"
     },
     {
@@ -38,8 +38,8 @@
       "specName": "GPT Plus 卡充代充",
       "category": "ChatGPT",
       "minCny": 88.0,
-      "medianCny": 118.0,
-      "availableCount": 178,
+      "medianCny": 118.8,
+      "availableCount": 170,
       "url": "https://aibuy.top/share/price/a506f5d086688c1318361622"
     },
     {
@@ -48,8 +48,8 @@
       "specName": "GPT Plus 满月成品号",
       "category": "ChatGPT",
       "minCny": 55.12,
-      "medianCny": 78.0,
-      "availableCount": 107,
+      "medianCny": 77.0,
+      "availableCount": 103,
       "url": "https://aibuy.top/share/price/1896796d682e7c51643cf654"
     },
     {
@@ -57,9 +57,9 @@
       "label": "GPT Pro 100 代充",
       "specName": "GPT Pro 100 代充",
       "category": "ChatGPT",
-      "minCny": 573.0,
+      "minCny": 570.0,
       "medianCny": 650.0,
-      "availableCount": 207,
+      "availableCount": 194,
       "url": "https://aibuy.top/share/price/f8fc3f137ffcb56081d21d55"
     },
     {
@@ -67,9 +67,9 @@
       "label": "GPT Pro 200 代充",
       "specName": "GPT Pro 200 代充",
       "category": "ChatGPT",
-      "minCny": 949.89,
+      "minCny": 949.8,
       "medianCny": 1090.0,
-      "availableCount": 178,
+      "availableCount": 165,
       "url": "https://aibuy.top/share/price/5eb64a941e71f09cffe62f8a"
     },
     {
@@ -88,8 +88,8 @@
       "specName": "Gemini Pro 代充",
       "category": "Gemini",
       "minCny": 48.0,
-      "medianCny": 130.0,
-      "availableCount": 71,
+      "medianCny": 132.5,
+      "availableCount": 67,
       "url": "https://aibuy.top/share/price/fc897b98ac9928181f91bb03"
     },
     {
@@ -98,8 +98,8 @@
       "specName": "Gemini Ultra 5x 代充",
       "category": "Gemini",
       "minCny": 475.0,
-      "medianCny": 678.4,
-      "availableCount": 62,
+      "medianCny": 667.8,
+      "availableCount": 60,
       "url": "https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a"
     },
     {
@@ -108,8 +108,8 @@
       "specName": "Grok Plus 代充",
       "category": "Grok",
       "minCny": 51.0,
-      "medianCny": 60.99,
-      "availableCount": 24,
+      "medianCny": 60.72,
+      "availableCount": 28,
       "url": "https://aibuy.top/share/price/87c334840a4c455813d7a11e"
     },
     {
@@ -127,8 +127,8 @@
       "label": "Kiro Pro",
       "specName": "Kiro Pro 成品号",
       "category": "Kiro",
-      "minCny": 148.46,
-      "medianCny": 148.46,
+      "minCny": 140.3,
+      "medianCny": 140.3,
       "availableCount": 8,
       "url": "https://aibuy.top/share/price/1bcc09a90a559e4bc7580799"
     }

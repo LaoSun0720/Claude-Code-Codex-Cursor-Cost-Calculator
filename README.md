@@ -19,23 +19,23 @@
 ## 今日订阅参考底价（每 12 小时自动同步）
 
 <!-- LIVE_PRICES_START -->
-> 同步时间：`2027-01-02 00:16 CST`（来源：[aibuy.top/deals](https://aibuy.top/deals)）
+> 同步时间：`2027-01-02 12:15 CST`（来源：[aibuy.top/deals](https://aibuy.top/deals)）
 
 | 订阅项 | 匹配规格 | 今日去噪底价 | 市场中位价 | 在售 | 核验 |
 | --- | --- | ---: | ---: | ---: | --- |
-| Claude Pro | Claude Pro 代充 | **¥128.00** | ¥156.88 | 31 | [比价 ↗](https://aibuy.top/share/price/4d4cade2e889e33c27b50faa) |
-| Claude Max 5x | Claude Max 5x 成品号 | **¥490.00** | ¥1300.00 | 17 | [比价 ↗](https://aibuy.top/share/price/d2ff3c4d5cf94a251f2885ea) |
+| Claude Pro | Claude Pro 代充 | **¥128.00** | ¥162.72 | 32 | [比价 ↗](https://aibuy.top/share/price/4d4cade2e889e33c27b50faa) |
+| Claude Max 5x | Claude Max 5x 成品号 | **¥490.00** | ¥1300.00 | 16 | [比价 ↗](https://aibuy.top/share/price/d2ff3c4d5cf94a251f2885ea) |
 | Claude Max 20x | Claude Max 20x 速刷号 | **¥1280.00** | ¥1280.00 | 1 | [比价 ↗](https://aibuy.top/share/price/01fb7ae86282171e2f6bcc17) |
-| GPT Plus 正价代充 | GPT Plus 卡充代充 | **¥88.00** | ¥118.00 | 178 | [比价 ↗](https://aibuy.top/share/price/a506f5d086688c1318361622) |
-| GPT Plus 满月成品号 | GPT Plus 满月成品号 | **¥55.12** | ¥78.00 | 107 | [比价 ↗](https://aibuy.top/share/price/1896796d682e7c51643cf654) |
-| GPT Pro 100 代充 | GPT Pro 100 代充 | **¥573.00** | ¥650.00 | 207 | [比价 ↗](https://aibuy.top/share/price/f8fc3f137ffcb56081d21d55) |
-| GPT Pro 200 代充 | GPT Pro 200 代充 | **¥949.89** | ¥1090.00 | 178 | [比价 ↗](https://aibuy.top/share/price/5eb64a941e71f09cffe62f8a) |
+| GPT Plus 正价代充 | GPT Plus 卡充代充 | **¥88.00** | ¥118.80 | 170 | [比价 ↗](https://aibuy.top/share/price/a506f5d086688c1318361622) |
+| GPT Plus 满月成品号 | GPT Plus 满月成品号 | **¥55.12** | ¥77.00 | 103 | [比价 ↗](https://aibuy.top/share/price/1896796d682e7c51643cf654) |
+| GPT Pro 100 代充 | GPT Pro 100 代充 | **¥570.00** | ¥650.00 | 194 | [比价 ↗](https://aibuy.top/share/price/f8fc3f137ffcb56081d21d55) |
+| GPT Pro 200 代充 | GPT Pro 200 代充 | **¥949.80** | ¥1090.00 | 165 | [比价 ↗](https://aibuy.top/share/price/5eb64a941e71f09cffe62f8a) |
 | Cursor Pro | Cursor Pro 成品号 | **¥80.00** | ¥80.00 | 1 | [比价 ↗](https://aibuy.top/share/price/fd09908b75833d1409be811f) |
-| Gemini Pro 代充 | Gemini Pro 代充 | **¥48.00** | ¥130.00 | 71 | [比价 ↗](https://aibuy.top/share/price/fc897b98ac9928181f91bb03) |
-| Gemini Ultra 5x | Gemini Ultra 5x 代充 | **¥475.00** | ¥678.40 | 62 | [比价 ↗](https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a) |
-| Grok Plus | Grok Plus 代充 | **¥51.00** | ¥60.99 | 24 | [比价 ↗](https://aibuy.top/share/price/87c334840a4c455813d7a11e) |
+| Gemini Pro 代充 | Gemini Pro 代充 | **¥48.00** | ¥132.50 | 67 | [比价 ↗](https://aibuy.top/share/price/fc897b98ac9928181f91bb03) |
+| Gemini Ultra 5x | Gemini Ultra 5x 代充 | **¥475.00** | ¥667.80 | 60 | [比价 ↗](https://aibuy.top/share/price/69bf035f268dc7c12f4f3b0a) |
+| Grok Plus | Grok Plus 代充 | **¥51.00** | ¥60.72 | 28 | [比价 ↗](https://aibuy.top/share/price/87c334840a4c455813d7a11e) |
 | Copilot Pro | Copilot Pro 成品号 | **¥75.00** | ¥75.00 | 1 | [比价 ↗](https://aibuy.top/share/price/0ee8e53b08c539fb7290be77) |
-| Kiro Pro | Kiro Pro 成品号 | **¥148.46** | ¥148.46 | 8 | [比价 ↗](https://aibuy.top/share/price/1bcc09a90a559e4bc7580799) |
+| Kiro Pro | Kiro Pro 成品号 | **¥140.30** | ¥140.30 | 8 | [比价 ↗](https://aibuy.top/share/price/1bcc09a90a559e4bc7580799) |
 <!-- LIVE_PRICES_END -->
 
 ## CLI 用法
